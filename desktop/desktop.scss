@@ -1,47 +1,35 @@
-:root {
-    --topic-body-width: calc(100vw - 400px);
+/* ==========================================================================
+   NGI Theme - desktop
+
+   Discourse carica questo file da 40rem (640px) in su: ci finiscono quindi
+   anche tablet e telefoni in orizzontale. In fondo al
+   file c'è la variante compatta per quei formati.
+   ========================================================================== */
+
+:root,
+body {
+    /* I post occupano tutta la colonna: nessun limite calcolato sullo schermo */
+    --topic-body-width: 100%;
+    --ngi-user-column: 160px;
+    --ngi-user-avatar: 100px;
+    --topic-avatar-width: var(--ngi-user-column);
 }
 
-
-/* UI */
-#whos-online {
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
-.category-list .topics {
-    color: white;
-}
-
-.select-kit .select-kit-header:not(.btn) {
-    padding-left: 1em;
-}
-
-nav.post-controls .actions button.reply {
-
-    color: var(--primary);
-    background: var(--highlight);
-
-    .d-icon {
-        color: var(--primary);
+/* Discourse stringe questo spazio solo sulla griglia della pagina: qui vale
+   per tutti, così il box di risposta resta in linea con i post */
+@media (width < 64rem) {
+    :root,
+    body {
+        --d-main-content-gap: var(--space-4);
     }
-
 }
 
-nav.post-controls .actions .double-button button.button-count+.toggle-like {
-    padding-left: 10px;
-}
+/* Header
+   ========================================================================== */
 
-/* Header */
 .d-header .logo-small {
     height: 3em !important;
     padding-right: 2em;
-}
-
-/* Forum Thread */
-#topic-title h1,
-.extra-info-wrapper .header-title {
-    margin-bottom: 20px;
 }
 
 #topic-title h1,
@@ -49,84 +37,42 @@ nav.post-controls .actions .double-button button.button-count+.toggle-like {
     font-size: var(--font-up-1);
 }
 
-.topic-post {
-    padding: 10px 0 0 0;
+.extra-info-wrapper .header-title {
+    margin-bottom: 4px;
 }
 
-.topic-body .topic-meta-data {
-    padding: 0.25em var(--topic-body-width-padding) 0.25em var(--topic-body-width-padding);
+/* Tacca e barre di sistema: valgono 0 dove non ci sono */
+.d-header > .wrap,
+#main-outlet-wrapper {
+    padding-right: max(0.67em, env(safe-area-inset-right));
+    padding-left: max(0.67em, env(safe-area-inset-left));
 }
 
-.topic-status-info,
-.topic-timer-info {
-    border-top: none;
-}
+/* Liste topic
+   ========================================================================== */
 
-.topic-body {
-    border-top: none;
-    padding-top: 0;
-    font-size: var(--font-down-1);
-    background: #3f4754;
+/* Resta una cella di tabella, altrimenti le colonne si disallineano */
+.topic-list .topic-list-item .posters.topic-list-data {
+    width: 70px;
+    text-align: right;
+    white-space: nowrap;
 
-    .contents .cooked {}
-}
-
-section.post-menu-area {
-    padding-right: var(--topic-body-width-padding);
-}
-
-.topic-avatar {
-    width: auto;
-    padding-top: 0;
-    border-top: none;
-    padding: 40px 50px 10px 10px;
-    height: auto;
-    margin-bottom: 0 !important;
-    background-color: var(--new-lightgrey);
-}
-
-.topic-body .names span.first {
-    position: absolute;
-    left: -150px;
-    z-index: 10;
-    max-width: 140px;
-    margin-top: 5px;
-    text-decoration: none;
-}
-
-.topic-body .names span.first a {
-    color: var(--primary);
-}
-
-.reply {
-    .topic-body .names span.first {
-        position: static;
-        margin-top: 0;
-        max-width: none;
+    a {
+        display: inline-block;
+        float: none;
+        width: auto;
+        margin: 0 0 0 4px;
+        vertical-align: middle;
     }
 
-    .embedded-posts .topic-avatar {
-        padding: 10px;
+    a:not(:first-child, :last-child) {
+        display: none;
     }
-}
 
-.reply .embedded-posts.bottom,
-.embedded-posts.bottom {
-    margin: 10px;
-    padding: 0;
-}
-
-.embedded-posts.bottom .row {
-    padding-bottom: 0;
-}
-
-.post-menu-area {
-    margin: auto;
-}
-
-.names span {
-    font-size: var(--font-down-1);
-    text-decoration: underline;
+    img.avatar {
+        width: 25px;
+        height: 25px;
+    }
 }
 
 .topic-list .last-post {
@@ -134,57 +80,7 @@ section.post-menu-area {
 }
 
 .topic-list .last-post .poster-info {
-    font-size: var(--font-down-1);
     margin-top: 5px;
-}
-
-.user-signature {
-    padding: 0.25em var(--topic-body-width-padding) 0.25em var(--topic-body-width-padding);
-}
-
-#user-card .metadata h3 {
-    padding-right: 10px;
-    font-family: var(--font-heritage) !important;
-}
-
-.discourse-reactions-actions:not(.custom-reaction-used) .discourse-reactions-counter {
-    padding: 0 10px;
-}
-
-// let's try to override the default discourse-reactions styles
-nav.post-controls .actions button {
-    padding: 8px 10px !important;
-}
-
-.post-actions .post-action {
-    padding: 0 10px;
-    font-family: var(--font-heritage) !important;
-    font-size: var(--font-down-1);
-    color: var(--highlight);
-    font-weight: bold;
-}
-
-nav.post-controls .actions .double-button button.button-count:not(.my-likes) {
-    padding: 0 10px;
-    border: none;
-}
-
-.small-action.topic-post-visited .topic-post-visited-line {
-    width: calc(var(--topic-body-width) + var(--topic-avatar-width) + 75px + var(--topic-body-width-padding)*2);
-    margin-top: 10px
-}
-
-.post-notice {
-    max-width: calc(var(--topic-body-width) + var(--topic-avatar-width) + 75px + var(--topic-body-width-padding)*2);
-    background-color: var(--hljs-bg);
-}
-
-.gif-modal .gif-content {
-    min-width: 570px;
-}
-
-.d-editor-input,
-.d-editor-preview {
     font-size: var(--font-down-1);
 }
 
@@ -193,35 +89,136 @@ nav.post-controls .actions .double-button button.button-count:not(.my-likes) {
     font-weight: normal;
 }
 
+#whos-online {
+    padding-inline: 10px;
+}
 
-.topic-list-item {
-    .posters {
-        width: 200px;
+.select-kit .select-kit-header:not(.btn) {
+    padding-left: 1em;
+}
+
+/* Post
+   ========================================================================== */
+
+.topic-avatar {
+    box-sizing: border-box;
+    flex: 0 0 var(--ngi-user-column);
+    width: var(--ngi-user-column);
+    height: auto;
+    margin-bottom: 0 !important;
+    padding: 40px var(--ngi-gutter) 10px;
+    background-color: var(--new-lightgrey);
+}
+
+.topic-body {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: 0;
+    font-size: var(--font-down-1);
+}
+
+.topic-body .topic-meta-data {
+    padding: 0.5em var(--topic-body-width-padding) 0.25em;
+}
+
+/* Larghezza dell'avatar, così il badge del gruppo resta sul suo angolo */
+.topic-avatar .post-avatar {
+    width: var(--ngi-user-avatar);
+}
+
+.embedded-posts .topic-avatar .post-avatar {
+    width: auto;
+}
+
+/* Il nome sta nella colonna utente, sopra l'avatar */
+.topic-body .names span.first {
+    position: absolute;
+    z-index: 10;
+    left: calc(var(--ngi-gutter) - var(--ngi-user-column));
+    max-width: calc(var(--ngi-user-column) - var(--ngi-gutter) * 2);
+    margin-top: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Le risposte annidate usano il layout normale */
+.embedded-posts {
+    .topic-avatar {
+        flex: 0 0 auto;
+        width: auto;
+        padding: 10px;
+    }
+
+    .topic-body .names span.first {
+        position: static;
+        max-width: none;
+        margin-top: 0;
     }
 }
 
-.topic-list-data {
-    img.avatar {
-        width: 25px;
-        height: 25px;
+.embedded-posts.top {
+    width: auto;
+}
+
+.embedded-posts.bottom {
+    margin: 10px;
+    padding: 0;
+
+    .row {
+        padding-bottom: 0;
     }
 }
 
-.topic-list-item .posters.topic-list-data {
-    display: flex;
-    flex-direction: row;
-    align-items: end;
-    justify-content: flex-end;
+section.post-menu-area {
+    padding-right: var(--topic-body-width-padding);
 }
 
-.topic-list-body .posters.topic-list-data a:not(:first-child):not(:last-child){
-    display:none;
+.user-signature {
+    padding: 0.25em var(--topic-body-width-padding);
 }
 
-.discourse-reactions-counter {
-    .reactions-counter {
-        margin-right: 0.5em !important;
+.small-action.topic-post-visited .topic-post-visited-line {
+    width: 100%;
+    max-width: none;
+    margin-top: 10px;
+}
+
+.contents img.emoji[src*="discourse-ngi-emojis"] {
+    max-height: 80px;
+}
+
+.small-action .topic-avatar {
+    padding-block: 0;
+}
+
+/* Comandi del post */
+nav.post-controls .actions button {
+    padding: 8px 10px !important;
+}
+
+nav.post-controls .actions button.reply {
+    background: var(--highlight);
+    border-color: var(--highlight);
+
+    .d-icon {
+        color: var(--primary);
     }
+}
+
+.post-actions .post-action {
+    padding: 0 10px;
+    color: var(--ngi-red-text);
+    font-size: var(--font-down-1);
+    font-weight: bold;
+}
+
+/* Reazioni */
+.discourse-reactions-actions .discourse-reactions-counter {
+    padding: 0;
+}
+
+.discourse-reactions-counter .reactions-counter {
+    margin-right: 0.5em !important;
 }
 
 .discourse-reactions-list .reactions .discourse-reactions-list-emoji .emoji {
@@ -229,129 +226,192 @@ nav.post-controls .actions .double-button button.button-count:not(.my-likes) {
     height: unset;
 }
 
-.my-post {
-    .discourse-reactions-double-button:hover {
-        background-color: transparent !important;
-    }
+.my-post .discourse-reactions-double-button:hover {
+    background-color: transparent !important;
 }
 
-.show-summary {
-    margin-bottom: 0em !important;
+.timeline-footer-controls,
+.timeline-footer-controls > :not(.btn) {
+    gap: var(--space-2);
 }
 
-.lazy-video-wrapper {
-    width: 50%;
-}
-
-// Fix for discourse-flair-silenced
-.avatar-flair-silenced {
-    position: absolute;
-    border-radius: 100%;
-    text-align: center;
-    background: var(--danger);
-    color: var(--primary-low);
-  
-    .topic-avatar & {
-        width: 24px;
-        height: 24px;
-        top: 35px;
-        bottom: unset;
-        right: 40px;
-        font-size: var(--font-up-1);
-    }
-  
-    .user-card-avatar & {
-        width: 40px;
-        height: 40px;
-        top: -15px;
-        bottom: unset;
-        right: -5px;
-        font-size: var(--font-up-4);
-    }
-  
-    .user-main .collapsed-info .user-profile-avatar & {
-        display: none;
-    }
-  
-    .user-main .user-profile-avatar & {
-        width: 40px;
-        height: 40px;
-        top: -10px;
-        bottom: unset;
-        right: 15px;
-        font-size: var(--font-up-5);
-    }
-}
-
+/* Riepilogo e piede del topic */
 .topic-map {
-    padding-left: inherit !important;
-    .topic-map__contents {
-        .topic-map__stats {
-            margin: 0.25em !important;
-        }
-    }
+    padding-left: 0 !important;
+}
+
+.topic-map .topic-map__contents .topic-map__stats {
+    margin: 0.25em !important;
 }
 
 .topic-map__contents .topic-map__stats .fk-d-menu__trigger {
     padding: revert !important;
 }
 
+.show-summary {
+    margin-bottom: 0 !important;
+}
+
 @media screen and (min-width: 925px) {
     .container.posts {
-        grid-template-columns: unset !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+    }
+
+    /* Allinea i pulsanti finali al bordo dei post, non alla timeline */
+    #topic-footer-buttons {
+        box-sizing: border-box;
+        padding-right: 7em;
     }
 }
 
-@media (min-width: 1024px) {
-    .lazyYT-container {
-        padding: 0 !important;
-        width: 640px !important;
-        height: 480px !important;
-    }
+/* Video */
+.lazy-video-wrapper {
+    width: 50%;
 }
 
-@media (min-width: 1281px) and (max-width: 1920px) {
-    #reply-control:not(.fullscreen) {
-        /* transform: unset !important; */
-        max-width: fit-content !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-}
-
-@media (min-width: 1921px) {
-    #reply-control:not(.fullscreen) {
-        /* transform: translateX(calc((100vw - var(--d-max-width) - var(--d-sidebar-width)/0.5)/2 + 12em + 1rem)) !important; */
-        max-width: fit-content !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-}
-
-
-/* Fix per Discourse 3.4.0 */
-
-.has-sidebar-page #reply-control {
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-.onebox.video-onebox, .video-container {
+.onebox.video-onebox,
+.video-container {
     position: static;
-    max-width: 100%;
     width: auto;
+    max-width: 100%;
     height: auto;
     padding: 0;
     background-color: transparent;
 }
 
-.onebox.video-onebox video, .video-container video {
+.onebox.video-onebox video,
+.video-container video {
     position: static;
     width: auto;
     height: auto;
 }
 
-/* fix per altezza emoji  */
-.contents img.emoji[src*=discourse-ngi-emojis] {
-    max-height: 80px;
+/* Editor
+   ========================================================================== */
+
+.d-editor-input,
+.d-editor-preview {
+    font-size: var(--font-down-1);
+}
+
+.gif-modal .gif-content {
+    min-width: min(570px, 90vw);
+}
+
+/* Il box di risposta segue la stessa griglia dei post, a ogni larghezza */
+#reply-control:not(.fullscreen) {
+    --ngi-page: min(100vw, var(--d-max-width));
+    --ngi-side: calc((100vw - var(--ngi-page)) / 2 + 0.67em);
+    right: max(var(--ngi-side), env(safe-area-inset-right)) !important;
+    left: max(var(--ngi-side), env(safe-area-inset-left)) !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+}
+
+.has-sidebar-page #reply-control:not(.fullscreen) {
+    --ngi-page: min(100vw, var(--d-max-width) + var(--d-sidebar-width));
+    left: calc(max(var(--ngi-side), env(safe-area-inset-left)) + var(--d-sidebar-width) + var(--d-main-content-gap)) !important;
+}
+
+/* Da qui in su a destra dei post c'è la timeline */
+@media (min-width: 925px) {
+    #reply-control:not(.fullscreen) {
+        right: calc(max(var(--ngi-side), env(safe-area-inset-right)) + 7em) !important;
+    }
+}
+
+/* Schede utente
+   ========================================================================== */
+
+#user-card .metadata h3 {
+    padding-right: 10px;
+}
+
+/* Fix for discourse-flair-silenced */
+.avatar-flair-silenced {
+    position: absolute;
+    border-radius: 100%;
+    background: var(--danger);
+    color: var(--primary);
+    text-align: center;
+
+    .topic-avatar & {
+        top: 35px;
+        right: 40px;
+        bottom: unset;
+        width: 24px;
+        height: 24px;
+        font-size: var(--font-up-1);
+    }
+
+    .user-card-avatar & {
+        top: -15px;
+        right: -5px;
+        bottom: unset;
+        width: 40px;
+        height: 40px;
+        font-size: var(--font-up-4);
+    }
+
+    .user-main .user-profile-avatar & {
+        top: -10px;
+        right: 15px;
+        bottom: unset;
+        width: 40px;
+        height: 40px;
+        font-size: var(--font-up-5);
+    }
+
+    .user-main .collapsed-info .user-profile-avatar & {
+        display: none;
+    }
+}
+
+/* Variante compatta: telefoni in
+   orizzontale, tablet piccoli. Colonna utente stretta, più spazio al testo
+   ========================================================================== */
+
+@media (max-width: 767px), (max-height: 500px) {
+    :root,
+    body {
+        --ngi-user-column: 92px;
+        --ngi-user-avatar: 72px;
+    }
+
+    .topic-post > article > .row > .topic-avatar .post-avatar .avatar:not(.avatar-flair) {
+        width: var(--ngi-user-avatar);
+        height: var(--ngi-user-avatar);
+    }
+
+    .topic-list .topic-list-item .posters.topic-list-data {
+        width: 34px;
+
+        a:not(.latest) {
+            display: none;
+        }
+    }
+
+    .lazy-video-wrapper {
+        width: 100%;
+    }
+}
+
+/* Poca altezza: si recupera spazio in verticale */
+@media (max-height: 500px) {
+    .d-header {
+        height: 48px;
+    }
+
+    .d-header #site-logo {
+        padding-block: 0.6em;
+    }
+
+    .d-header .logo-small {
+        height: 2.6em !important;
+    }
+
+    #reply-control.open:not(.fullscreen) {
+        max-height: calc(100dvh - 48px);
+    }
 }
