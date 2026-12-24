@@ -20,7 +20,7 @@ body {
     --new-darkgrey: #3d444e;
     --ngi-surface: #3f4754;
     --new-lightgrey: #555d6a;
-    --ngi-surface-hover: #5f6877;
+    --ngi-surface-hover: color-mix(in srgb, var(--new-lightgrey) 94%, var(--primary));
 
     /* Un solo colore per tutte le linee */
     --ngi-line: rgba(0, 0, 0, 0.22);
@@ -30,24 +30,25 @@ body {
     --d-nav-border-color--active: var(--ngi-control-border);
     --onebox-border-color: var(--ngi-line);
     --onebox-shadow-color: transparent;
-    --topic-timeline-border-color: rgba(255, 255, 255, 0.2);
+    --topic-timeline-border-color: color-mix(in srgb, var(--primary) 20%, transparent);
 
     /* Rosso leggibile come testo sui fondi ardesia */
-    --ngi-red-text: #ff9aa8;
+    --ngi-red-text: color-mix(in srgb, var(--highlight) 45%, var(--primary));
 
-    /* Lo schema colori genera i toni "low" chiari (danger) o grigio neutro:
-       qui vengono riportati sulla scala ardesia del tema */
-    --danger-low: #56303a;
-    --danger-low-mid: #56303a;
-    --primary-medium: #ccc;
-    --primary-very-low: #363c44;
-    --primary-low: #4b5360;
-    --secondary-very-high: #454c58;
-    --tertiary-very-low: #39414c;
-    --tertiary-low: #4b5360;
-    --d-hover: #545c69;
-    --d-selected: #ca0000a3;
-    --highlight-bg: #bf1e2e80;
+    /* I colori di base arrivano dallo schema impostato in admin e qui non si
+       toccano. Si correggono solo i toni intermedi che Discourse ricava da
+       quelli (troppo chiari o grigio neutro), sempre partendo dallo schema */
+    --danger-low: color-mix(in srgb, var(--danger) 28%, var(--secondary));
+    --danger-low-mid: var(--danger-low);
+    --primary-medium: color-mix(in srgb, var(--primary) 75%, var(--secondary));
+    --primary-very-low: var(--new-midgrey);
+    --primary-low: color-mix(in srgb, var(--new-lightgrey) 60%, var(--secondary));
+    --secondary-very-high: color-mix(in srgb, var(--new-lightgrey) 40%, var(--secondary));
+    --tertiary-very-low: var(--new-darkgrey);
+    --tertiary-low: var(--primary-low);
+    --d-hover: var(--new-lightgrey);
+    --d-selected: color-mix(in srgb, var(--highlight) 64%, transparent);
+    --highlight-bg: color-mix(in srgb, var(--highlight) 50%, transparent);
 
     /* Misure. Il margine interno è uno solo, così i contenuti di tutti i
        riquadri stanno sulla stessa verticale */
@@ -139,7 +140,7 @@ body {
     --d-sidebar-link-color: var(--primary);
     --d-sidebar-link-icon-color: var(--primary-medium);
     --d-sidebar-header-color: var(--primary-medium);
-    --d-sidebar-highlight-background: rgba(255, 255, 255, 0.07);
+    --d-sidebar-highlight-background: color-mix(in srgb, var(--primary) 7%, transparent);
     --d-sidebar-active-background: rgba(0, 0, 0, 0.22);
     --d-sidebar-active-color: var(--primary);
     --topic-list-item-background-color: var(--new-lightgrey);
@@ -211,7 +212,7 @@ nav.post-controls .actions button,
    ========================================================================== */
 
 a:visited {
-    color: #ccc;
+    color: var(--primary-medium);
 }
 
 a:hover,
@@ -400,8 +401,8 @@ nav.post-controls .actions button,
 
 /* Righe alternate, passando dalle variabili della lista */
 .topic-list-item:nth-child(even) {
-    --topic-list-item-background-color: #505865;
-    --topic-list-item-background-color--visited: #505865;
+    --topic-list-item-background-color: color-mix(in srgb, var(--new-lightgrey) 77%, var(--ngi-surface));
+    --topic-list-item-background-color--visited: color-mix(in srgb, var(--new-lightgrey) 77%, var(--ngi-surface));
 }
 
 .topic-list-item.pinned,
@@ -411,7 +412,7 @@ nav.post-controls .actions button,
 
 .topic-list-item.unseen-topic,
 .topic-list-item.unread-posts {
-    background-color: #626b79;
+    background-color: color-mix(in srgb, var(--new-lightgrey) 92%, var(--primary));
     box-shadow: inset 3px 0 0 var(--highlight);
 }
 
@@ -920,7 +921,7 @@ aside.onebox .source a {
    ========================================================================== */
 
 .d-header {
-    background-color: rgba(25, 25, 25, 0.85);
+    background-color: color-mix(in srgb, var(--header_background) 85%, transparent);
     backdrop-filter: blur(10px);
     box-shadow: 0 1px 0 var(--ngi-line);
 }
@@ -1068,7 +1069,7 @@ aside.onebox .source a {
 
 /* Plugin user network vis */
 .user-network-vis svg g text {
-    fill: #fff;
+    fill: var(--primary);
     text-shadow: 1px 1px darkred;
 }
 
