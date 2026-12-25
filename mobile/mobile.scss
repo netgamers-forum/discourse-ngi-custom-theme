@@ -1,5 +1,18 @@
-/* Fonts */
-/* Header */
+/* ==========================================================================
+   NGI Theme - mobile
+
+   Discourse carica questo file sotto i 40rem (640px): telefoni in verticale.
+   ========================================================================== */
+
+/* Tasti più alti, per il dito */
+:root,
+body {
+    --ngi-bar-height: 36px;
+}
+
+/* Header
+   ========================================================================== */
+
 .d-header #site-logo {
     height: 40px;
 }
@@ -8,33 +21,114 @@
     margin-top: 0;
 }
 
-.custom-header-links .headerLink a {
-    font-size: var(--font-down-2) !important;
+/* Menu a sinistra, poi logo, poi il resto: le icone entrano nella stessa riga
+   del logo e si dispongono con "order", senza posizioni fisse */
+.d-header .panel,
+.d-header .d-header-icons {
+    display: contents;
 }
 
-/* Forum view */
-.category-list tbody tr,
-.category-list.with-topics .category {
+.d-header .contents {
+    gap: 4px;
+}
+
+.d-header .home-logo-wrapper-outlet {
+    margin-right: auto;
+}
+
+.d-header-icons > li {
+    order: 10;
+}
+
+.d-header-icons > .hamburger-dropdown {
+    order: -1;
+}
+
+.custom-header-links .headerLink a {
+    font-size: var(--font-down-2);
+}
+
+.extra-info-wrapper .topic-link,
+#topic-title h1 a {
+    font-size: var(--font-down-1);
+}
+
+/* Stesse distanze del desktop in testa alla pagina */
+.mobile-view #main-outlet {
+    padding-top: var(--main-outlet-padding-top);
+}
+
+#topic-title {
+    margin-bottom: var(--ngi-gutter);
+}
+
+#topic-title .title-wrapper .topic-category {
+    margin-top: 0;
+}
+
+/* Liste
+   ========================================================================== */
+
+.list-controls .nav-pills .list-control-toggle-link-trigger {
+    padding: 0.5em;
+    border: 1px solid var(--ngi-control-border);
+    background: var(--ngi-control);
+    font-size: var(--font-down-2);
+}
+
+.topic-list .topic-list-data {
+    padding: var(--d-topic-list-data-padding-y) var(--ngi-gutter);
+}
+
+.topic-list .topic-list-data.num.activity a span.relative-date {
+    color: var(--primary-medium) !important;
+}
+
+.categories-list .category-list tbody .category {
+    width: auto;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    border-left: 3px solid var(--highlight);
     background-color: var(--new-lightgrey);
+}
+
+.category-list-item.category {
+    margin: 0 0 10px;
+    padding-top: 0;
+    border-block: 0;
+    background-color: var(--new-lightgrey);
+}
+
+/* Niente righe fra una sottocategoria e l'altra */
+.category-list-item tr {
+    --content-border-color: transparent;
+    --table-border-color: transparent;
+}
+
+.category-list-item h3,
+.subcategory-list-item h3 {
+    font-size: var(--font-0-rem);
+}
+
+.categories-list .category-list td {
+    color: var(--primary-medium);
+}
+
+.category-list-item.category tr:first-of-type {
+    display: block;
+    padding-bottom: 4px;
+}
+
+.category-list .category-name {
+    font-weight: bold;
 }
 
 .category-list-item .subcategories-list {
     font-size: var(--font-down-2);
 }
 
-.categories-list .category-list tbody .category {
-    width: auto;
-    margin-top: 0px;
-    border-right: 1px solid var(--primary-low) !important;
-    border-left: 2px solid;
-}
-
 .category-list.with-topics .category-list-item .category-description {
-    display: block;
-}
-
-.category-list-item.category tr:first-of-type {
-    padding-bottom: 10px;
     display: block;
 }
 
@@ -42,62 +136,81 @@ tr.category-topic-link {
     display: none;
 }
 
-.categories-list .category-list td {
-    color: #9da6b3;
-}
+/* Topic
+   ========================================================================== */
 
-.category-list .category-name {
-    font-weight: bold;
-}
-
-.categories-list .category-list-item {
-    margin-bottom: 1em;
-}
-
-/* Thread view */
-nav.post-controls .actions button {
-    border: none;
-    font-size: var(--font-0);
-}
-
+.container.posts,
+.topic-post article,
 .loading-container .topic-timer-info {
     border: none;
-}
-
-.topic-post article {
-    padding: 0 0 8px;
-}
-
-#topic-title h1 a {
-    font-size: var(--font-up-1);
-}
-
-.select-kit.combo-box.tag-drop .tag-drop-header,
-.select-kit.combo-box.category-drop .category-drop-header,
-.ios-device .btn {
-    font-size: var(--font-down-2);
 }
 
 .topic-post {
     padding: 0;
 }
 
-.topic-post article,
-.container.posts {
-    border: none;
+.topic-post article {
+    padding: 0 0 8px;
 }
 
 .topic-avatar {
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 0;
+    padding: 10px 0 0 10px;
 }
 
 .topic-body {
     padding: 10px;
 }
 
-/* Modal fix */
+.contents img.emoji[src*="discourse-ngi-emojis"] {
+    max-height: 70px;
+}
+
+nav.post-controls .actions button,
+.ios-device nav.post-controls .actions .btn {
+    border: none;
+    font-size: var(--font-0);
+}
+
+.discourse-reactions-reaction-button {
+    margin-right: auto;
+}
+
+.discourse-reactions-actions .discourse-reactions-counter {
+    padding-left: 0;
+}
+
+.small-action .topic-avatar {
+    padding: 0;
+}
+
+/* I pulsanti si dividono la riga in parti uguali, senza buchi */
+#topic-footer-buttons {
+    /* la misura che Discourse usa per questi pulsanti */
+    --font-up-1-rem: var(--font-down-1-rem);
+
+    .topic-footer-main-buttons,
+    .topic-footer-main-buttons__actions {
+        flex-wrap: wrap;
+        row-gap: var(--ngi-gutter);
+    }
+
+    .topic-footer-main-buttons__actions {
+        flex: 1 1 auto;
+    }
+
+    .topic-notifications-button .reason {
+        display: contents;
+    }
+
+    .topic-footer-main-buttons .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* Finestre
+   ========================================================================== */
+
 .modal-inner-container {
     --modal-max-width: 90vw;
 }
@@ -106,81 +219,7 @@ nav.post-controls .actions button {
     max-width: none;
 }
 
-.extra-info-wrapper .topic-link {
-    font-size: var(--font-down-1);
-}
-
-/* Fix scattini */
-
-div.topic-post img.emoji[src*=discourse-ngi-emojis] {
-    width: auto !important;
-    height: auto !important;
-    aspect-ratio: initial !important;
-}
-
-/* Fix zoom iOs */
-
-@media screen and (-webkit-min-device-pixel-ratio:0) {
-    .ios-device textarea {
-        font-size: 16px !important;
-    }
-}
-
+.ios-device .btn,
 .ios-device .select-kit .select-kit-header {
     font-size: var(--font-down-2);
-}
-
-.discourse-reactions-reaction-button {
-    margin-right: 1em;
-}
-
-/* Fix Discourse 3.4.0 */
-
-.list-controls .nav-pills .list-control-toggle-link-trigger {
-       font-size: var(--font-down-2);
-}
-
-.d-header-icons li {
-    order: 10;
-}
-
-.hamburger-dropdown {
-    order: 1 !important;
-}
-
-#topic-title h1 a {
-    font-size: var(--font-down-1);
-}
-
-.discourse-reactions-reaction-button {
-    margin-right: auto;
-}
-
-.list-controls .nav-pills .list-control-toggle-link-trigger {
-    padding: .5em;
-    background: var(--primary-low);
-}
-
-.topic-list .num.activity a span.relative-date {
-    font-size: var(--font-up-2);
-}
-
-.topic-map {
-    border-bottom: 0;
-}
-
-.topic-map .topic-map__contents {
-    margin-top: 0.8em;
-    margin-bottom: 1.5em;
-    padding-left: .8em;
-    padding-right: .8em;
-}
-
-#topic-footer-buttons .select-kit.single-select.dropdown-select-box {
-    margin-bottom: 0.5em;
-}
-
-/* fix per altezza emoji  */
-.contents img.emoji[src*=discourse-ngi-emojis] {
-    max-height: 70px;
 }

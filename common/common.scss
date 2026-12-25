@@ -1,24 +1,174 @@
-/* Sizing */
+/* ==========================================================================
+   NGI Theme - regole comuni a desktop e mobile
 
-:root {
-    --d-hover: #545454;
-    --d-selected: #ca0000a3;
+   1. Variabili        5. Liste topic        9. Editor
+   2. Tipografia       6. Topic e post      10. Chat
+   3. Link e colori    7. Header e sidebar  11. Login
+   4. Controlli        8. Menu e avvisi     12. Elementi nascosti
+   ========================================================================== */
+
+/* 1. Variabili
+   ========================================================================== */
+
+/* Anche su body: Discourse ridichiara lì una parte delle variabili, e quelle
+   più vicine all'elemento vincono */
+:root,
+body {
+    /* Superfici, dalla più scura alla più chiara */
+    --ngi-control: #2c3138;
+    --new-midgrey: #363c44;
+    --new-darkgrey: #3d444e;
+    --ngi-surface: #3f4754;
+    --new-lightgrey: #555d6a;
+    --ngi-surface-hover: color-mix(in srgb, var(--new-lightgrey) 94%, var(--primary));
+
+    /* Un solo colore per tutte le linee */
+    --ngi-line: rgba(0, 0, 0, 0.22);
+    --ngi-control-border: #1f242a;
+    --content-border-color: var(--ngi-line);
+    --table-border-color: var(--ngi-line);
+    --d-nav-border-color--active: var(--ngi-control-border);
+    --onebox-border-color: var(--ngi-line);
+    --onebox-shadow-color: transparent;
+    --topic-timeline-border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+
+    /* Rosso leggibile come testo sui fondi ardesia */
+    --ngi-red-text: color-mix(in srgb, var(--highlight) 45%, var(--primary));
+
+    /* I colori di base arrivano dallo schema impostato in admin e qui non si
+       toccano. Si correggono solo i toni intermedi che Discourse ricava da
+       quelli (troppo chiari o grigio neutro), sempre partendo dallo schema */
+    --danger-low: color-mix(in srgb, var(--danger) 28%, var(--secondary));
+    --danger-low-mid: var(--danger-low);
+    --primary-medium: color-mix(in srgb, var(--primary) 75%, var(--secondary));
+    --primary-very-low: var(--new-midgrey);
+    --primary-low: color-mix(in srgb, var(--new-lightgrey) 60%, var(--secondary));
+    --secondary-very-high: color-mix(in srgb, var(--new-lightgrey) 40%, var(--secondary));
+    --tertiary-very-low: var(--new-darkgrey);
+    --tertiary-low: var(--primary-low);
+    --d-hover: var(--new-lightgrey);
+    --d-selected: color-mix(in srgb, var(--highlight) 64%, transparent);
+    --highlight-bg: color-mix(in srgb, var(--highlight) 50%, transparent);
+
+    /* Misure. Il margine interno è uno solo, così i contenuti di tutti i
+       riquadri stanno sulla stessa verticale */
     --d-max-width: 1920px;
-    --topic-body-width: 1470px;
-    --font-heritage: 12px verdana, geneva, lucida, lucida grande, arial, helvetica, sans-serif;
-    --font-family-classic: verdana, geneva, lucida, lucida grande, arial, helvetica, sans-serif;
-    --font-family-alt: tahoma, verdana, geneva, lucida, lucida grande, arial, helvetica, sans-serif !important;
-    --heading-font-family: verdana, geneva, lucida, lucida grande, arial, helvetica, sans-serif;
-    --highlight-bg: #bf1e2e80;
-    --topic-list-item-background-color--visited: var(--new-lightgrey);
+    --ngi-gutter: 10px;
+    --topic-body-width-padding: var(--ngi-gutter);
+    --main-outlet-padding-top: var(--ngi-gutter);
+
+    /* Barre di pulsanti: stessa altezza e stessa distanza ovunque */
+    --ngi-bar-height: 32px;
+    --ngi-bar-gap: 6px;
+
+    /* Pulsanti */
+    --d-button-default-bg-color: var(--ngi-control);
+    --d-button-default-bg-color--hover: var(--highlight-high);
+    --d-button-default-text-color: var(--primary);
+    --d-button-default-text-color--hover: var(--primary);
+    --d-button-default-icon-color: var(--primary);
+    --d-button-default-icon-color--hover: var(--primary);
+    --d-button-default-border: 1px solid var(--ngi-control-border);
+    --d-button-default-border--hover: 1px solid var(--highlight-high);
+    --d-button-primary-bg-color: var(--highlight);
+    --d-button-primary-bg-color--hover: var(--highlight-high);
+    --d-button-primary-text-color: var(--primary);
+    --d-button-primary-text-color--hover: var(--primary);
+    --d-button-primary-icon-color: var(--primary);
+    --d-button-primary-icon-color--hover: var(--primary);
+    --d-button-primary-border: 1px solid var(--highlight);
+    --d-button-primary-border--hover: 1px solid var(--highlight-high);
+    --d-button-danger-text-color: var(--primary);
+    --d-button-danger-text-color--hover: var(--primary);
+    --d-button-danger-icon-color: var(--primary);
+    --d-button-danger-icon-color--hover: var(--primary);
+    --d-button-danger-border: 1px solid var(--danger);
+    --d-button-danger-border--hover: 1px solid var(--danger-hover);
+    --d-button-flat-text-color: var(--primary);
+    --d-button-flat-icon-color: var(--primary);
+    --d-button-flat-icon-color--hover: var(--primary);
+    --d-button-flat-bg-color--hover: var(--d-hover);
+
+    /* Schede */
+    --d-nav-bg-color--active: var(--highlight);
+    --d-nav-bg-color--hover: var(--d-hover);
+    --d-nav-color--active: var(--primary);
+    --d-nav-color--hover: var(--primary);
+
+    /* Citazioni e anteprime */
+    --d-post-aside-background: var(--new-midgrey);
+    --d-post-aside-border-left: 5px solid var(--highlight-bg);
+
+    /* Angoli vivi ovunque: fa parte del linguaggio pixel-art, non arrotondare */
+    --d-border-radius: 0;
+    --d-border-radius-large: 0;
+    --d-border-radius-fixed: 0;
+    --d-border-radius-pill: 0;
+    --d-button-border-radius: 0;
+    --d-input-border-radius: 0;
+    --d-nav-pill-border-radius: 0;
+    --d-post-control-border-radius: 0;
+    --d-post-accordion-radius: 0;
+    --category-badge-border-radius: 0;
+    --token-radius-small: 0;
+    --token-radius-normal: 0;
+    --token-radius-large: 0;
+
+    /* Font */
+    --font-family-classic: verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
+    --font-family-alt: tahoma, verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
+    --heading-font-family: var(--font-family-classic);
+
+    /* Liste topic */
+    --d-topic-list-title-font-size: var(--font-down-1-rem);
+    --d-topic-list-data-font-size: var(--font-down-1-rem);
+    --d-topic-list-data-padding-y: 5px;
+    --d-topic-list-data-padding-x: 5px;
+    --d-topic-list-data-padding-inline-start: var(--ngi-gutter);
+    --d-topic-list-data-padding-inline-end: var(--ngi-gutter);
+    --d-topic-list-header-background-color: var(--ngi-control);
+    --d-topic-list-header-data-padding-y: 7px;
+    --d-topic-list-header-data-padding-x: 5px;
+    --d-topic-list-header-text-color: var(--primary-medium);
+
+    /* Header e sidebar */
+    --d-header-icon-color: var(--primary);
+    --d-sidebar-border-color: transparent;
+    --d-sidebar-section-border-color: transparent;
+    --d-sidebar-row-horizontal-padding: var(--ngi-gutter);
+    --sidebar-section-wrapper-padding: 0 0 var(--space-4);
+    --d-sidebar-link-color: var(--primary);
+    --d-sidebar-link-icon-color: var(--primary-medium);
+    --d-sidebar-header-color: var(--primary-medium);
+    --d-sidebar-highlight-background: color-mix(in srgb, var(--primary) 7%, transparent);
+    --d-sidebar-active-background: rgba(0, 0, 0, 0.22);
+    --d-sidebar-active-color: var(--primary);
     --topic-list-item-background-color: var(--new-lightgrey);
+    --topic-list-item-background-color--visited: var(--new-lightgrey);
+    --d-sidebar-background: var(--ngi-surface);
+    --d-sidebar-footer-fade: transparent;
 }
 
-/* Fonts */
+/* 2. Tipografia
+   ========================================================================== */
 
 html {
     font-family: var(--font-family-classic);
     font-size: 0.9rem;
+}
+
+.btn,
+.select-kit .select-kit-header,
+.select-kit.combo-box.category-drop .category-drop-header,
+.select-kit.combo-box.tag-drop .tag-drop-header,
+.nav-pills > li > a,
+.nav-pills > li button,
+nav.post-controls .actions button,
+.nav-stacked a {
+    font-family: var(--font-family-alt);
+    font-size: var(--font-down-2);
+    font-weight: bold;
+    text-transform: capitalize;
 }
 
 .alert.alert-info,
@@ -27,126 +177,232 @@ html {
 .container.posts .timeline-container,
 #topic-footer-buttons .pinned-button .reason .text,
 #topic-footer-buttons .topic-notifications-button .reason .text,
+.more-topics__container .more-topics__list-title,
+.more-topics__container .more-topics__browse-more,
+.topic-timer-info .topic-timer-heading,
 .select-kit .select-kit-row {
     font-family: var(--font-family-alt);
     font-size: var(--font-down-1);
     font-weight: bold;
-    text-transform: Capitalize;
 }
 
-.btn,
-.select-kit .select-kit-header,
-.nav-pills>li>a,
-.nav-pills>li button,
-nav.post-controls .actions button,
-.nav-stacked a {
-    font-family: var(--font-family-alt);
-    font-weight: bold;
-    font-size: var(--font-down-2);
-    text-transform: Capitalize;
-    border: 1px solid #1f242a;
+#topic-footer-buttons .pinned-button .reason .text,
+#topic-footer-buttons .topic-notifications-button .reason .text,
+.more-topics__container .more-topics__browse-more,
+.container.posts .timeline-container {
+    color: var(--primary-medium);
 }
 
 .topic-list-bottom .footer-message * {
-    font-family: var(--font-family-classic);
     font-size: var(--font-down-1);
     font-weight: bold;
 }
 
-/* Colori */
-:root {
-    --primary-medium: #cccccc;
-    --new-lightgrey: #555d6a;
-    --new-midgrey: #363c44;
-    --new-darkgrey: #3d444e;
+.empty-state .empty-state-title {
+    font-size: var(--font-down-1);
 }
 
-.discourse-no-touch .btn-danger:hover,
-.discourse-no-touch .json-editor-btn-delete:hover,
-.discourse-no-touch .btn-danger.btn-hover,
-.discourse-no-touch .btn-hover.json-editor-btn-delete {
-    color: white;
+.empty-state .empty-state-body {
+    font-family: var(--font-family-alt);
+    font-size: var(--font-down-2);
+    font-weight: bold;
 }
 
-.admin-controls .nav-pills>li a.active {
-    color: var(--secondary) !important;
-}
-
-.admin-customize .themes-list-header .tab.active,
-.nav-stacked a.active,
-.admin-customize .current-style .edit-main-nav .nav-pills>li a.active {
-    color: var(--primary) !important;
-}
-
-.topic-body .contents .cooked a {
-    text-decoration: underline;
-}
+/* 3. Link e colori
+   ========================================================================== */
 
 a:visited {
-    color: #ccc;
+    color: var(--primary-medium);
 }
 
 a:hover,
-a:active,
-body_ahover {
+a:active {
     color: #ff0 !important;
 }
 
-.btn-primary {
-    background: #252628;
-    color: white;
+.topic-body .cooked a:not(.mention, .mention-group, .hashtag-cooked, .lightbox) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
-.category-list.with-topics .category {
-    border-left: 2px solid;
+del,
+.diff-del {
+    background: var(--danger-low) !important;
+    color: var(--primary) !important;
 }
 
-.alert.alert-error {
-    background: var(--highlight);
+img.avatar {
+    border-radius: 0;
 }
 
-nav.post-controls .actions button.create .d-icon {
-    color: var(--highlight);
+/* Utenti bannati - nomi rossi */
+.user-suspended .names span,
+.user-suspended .names span a {
+    color: var(--ngi-red-text) !important;
 }
 
-.topic-body hr {
-    border-top-color: var(--primary-50);
+.user-suspended .main-avatar {
+    filter: grayscale(1) brightness(0.2) contrast(0.5);
 }
 
-.user-menu.revamped .menu-tabs-container {
-    padding-top: 0;
+/* Emoji: rispetta le proporzioni di quelle NGI ed evita gli scatti in lettura */
+img.emoji,
+img.emoji.only-emoji,
+.chat-message img.emoji,
+.chat-message img.emoji.only-emoji {
+    width: auto !important;
+    height: auto !important;
+    max-height: 24px;
 }
 
-.user-menu.revamped .tabs-list .btn {
-    font-size: var(--font-0);
-    border: none;
+.emoji-picker img.emoji {
+    vertical-align: bottom;
 }
 
-.user-menu.revamped .bottom-tabs {
-    border-top: none;
+div.topic-post img.emoji[src*="discourse-ngi-emojis"] {
+    aspect-ratio: initial !important;
 }
 
-.user-menu.revamped #quick-access-profile .profile-tab-btn {
-    border: none;
+/* 4. Controlli
+   ========================================================================== */
+
+/* Mai pulsanti stondati, nemmeno dove Discourse ha raggi fissi */
+.btn,
+button,
+input:not([type="radio"]),
+textarea,
+.select-kit-header,
+.select-kit-body,
+.badge-notification,
+.chat-message-reaction,
+.discourse-reactions-picker,
+.fk-d-menu__inner-content {
+    border-radius: 0 !important;
 }
 
-.user-menu.revamped .tabs-list .btn.active,
-.user-menu.revamped .quick-access-panel li:focus-within,
-.user-menu .quick-access-panel li:hover {
-    background-color: var(--header_background) !important;
+.select-kit .select-kit-header,
+.select-kit.combo-box .select-kit-header,
+.select-kit.combo-box.category-drop .category-drop-header,
+.select-kit.combo-box.tag-drop .tag-drop-header,
+nav.post-controls .actions button {
+    border: 1px solid var(--ngi-control-border);
+    transition: background-color 0.12s, border-color 0.12s;
 }
 
-.user-menu.revamped .tabs-list .btn .d-icon {
-    color: var(--highlight);
+.btn,
+.select-kit .select-kit-header,
+.select-kit .select-kit-header .selected-name,
+.nav-pills > li > a,
+.nav-pills > li button,
+.nav-stacked a,
+nav.post-controls .actions button,
+.badge-category__wrapper .badge-category {
+    color: var(--primary) !important;
+    font-weight: bold;
 }
 
-.user-menu.revamped .tabs-list .btn:hover {
-    background-color: var(--primary-50);
+.select-kit.combo-box .select-kit-header {
+    background-color: var(--ngi-control);
 }
 
-.topic-list-item.unseen-topic,
-.topic-list-item.unread-posts {
-    background-color: var(--primary-low-mid-or-secondary-high);
+/* Barra dei filtri: stesso bordo per tutti, anche col filtro attivo o aperto */
+.category-breadcrumb .select-kit.combo-box .select-kit-header,
+.category-breadcrumb .select-kit.combo-box.has-selection .select-kit-header,
+.category-breadcrumb .select-kit.combo-box.is-expanded .select-kit-header {
+    border-color: var(--ngi-control-border) !important;
+    box-shadow: none;
+    outline-offset: 0;
+}
+
+.category-breadcrumb .select-kit-header .d-icon {
+    color: var(--primary-medium);
+}
+
+.discourse-no-touch .select-kit.combo-box .select-kit-header:hover {
+    background-color: var(--highlight-high);
+    border-color: var(--highlight-high);
+}
+
+.btn-flat {
+    line-height: var(--line-height-small);
+}
+
+.btn:focus-visible,
+.nav-pills a:focus-visible,
+.select-kit .select-kit-header:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* Menu a tendina */
+.select-kit .select-kit-row {
+    color: var(--primary);
+}
+
+.select-kit .select-kit-row.is-selected,
+.select-kit .select-kit-row.is-highlighted,
+.select-kit .select-kit-collection:hover .select-kit-row.is-highlighted:hover,
+.autocomplete ul li a.selected,
+.discourse-no-touch .autocomplete ul li a:hover,
+.popup-menu .btn:hover {
+    background: var(--danger);
+}
+
+.popup-menu .btn:focus {
+    background: var(--danger-hover);
+}
+
+/* Navigazione a schede */
+.nav-pills {
+    gap: 2px;
+}
+
+.nav-pills > li {
+    margin: 0;
+}
+
+.nav-pills > li > a,
+.nav-pills > li button {
+    border: 0;
+}
+
+.nav-pills > li a.active::after,
+.nav-pills > li button.active::after {
+    display: none;
+}
+
+.nav-stacked a.active {
+    background: var(--new-midgrey);
+}
+
+/* 5. Liste topic e categorie
+   ========================================================================== */
+
+.category-list th,
+.table-heading,
+.topic-list-header .topic-list-data {
+    font-size: var(--font-down-2);
+    font-weight: bold;
+}
+
+.category-list thead,
+.topic-list-header {
+    background: var(--d-topic-list-header-background-color);
+}
+
+.topic-list-body {
+    background-color: var(--new-lightgrey);
+    border-top: 0;
+}
+
+.topic-list-body .topic-list-item {
+    transition: background-color 0.12s;
+}
+
+/* Righe alternate, passando dalle variabili della lista */
+.topic-list-item:nth-child(even) {
+    --topic-list-item-background-color: color-mix(in srgb, var(--new-lightgrey) 77%, var(--ngi-surface));
+    --topic-list-item-background-color--visited: color-mix(in srgb, var(--new-lightgrey) 77%, var(--ngi-surface));
 }
 
 .topic-list-item.pinned,
@@ -154,40 +410,105 @@ nav.post-controls .actions button.create .d-icon {
     background-color: var(--new-darkgrey);
 }
 
-.new-user-wrapper .user-navigation .nav-pills li a.active {
-    background: var(--primary-50);
+.topic-list-item.unseen-topic,
+.topic-list-item.unread-posts {
+    background-color: color-mix(in srgb, var(--new-lightgrey) 92%, var(--primary));
+    box-shadow: inset 3px 0 0 var(--highlight);
 }
 
-.open .grippie {
-    background: var(--danger);
+.topic-list-item.deleted,
+.-deleted {
+    background: var(--danger-low);
+    color: var(--primary);
 }
 
-.d-editor-textarea-wrapper {
-    border-color: var(--highlight-bg);
-    margin: -1px;
+.discourse-no-touch .topic-list-body .topic-list-item:hover {
+    background-color: var(--ngi-surface-hover);
+    box-shadow: inset 3px 0 0 var(--highlight);
 }
 
-.d-editor-button-bar .btn {
-    border-color: transparent;
+.topic-list .topic-list-data {
+    font-size: var(--d-topic-list-data-font-size);
+    vertical-align: middle;
 }
 
-.sidebar-footer-wrapper .sidebar-footer-container:before,
-.sidebar-footer-wrapper .sidebar-footer-container {
-    background: transparent;
-    border-top: none;
+.latest-topic-list-item .main-link {
+    font-size: var(--d-topic-list-title-font-size);
 }
 
-/* UX */
-
-.custom-header-links .headerLink a {
-    font-family: tahoma, verdana, geneva, lucida, lucida grande, arial, helvetica, sans-serif !important;
-    font-weight: 700;
-    font-size: 0.8rem;
-    color: var(--highlight);
-    ;
+.topic-list .link-bottom-line {
+    opacity: 0.8;
 }
 
-.categories-list #list-area .contents {}
+.topic-list .main-link a.title,
+.latest-topic-list-item .main-link a.title {
+    padding-block: 0;
+    color: var(--primary);
+    font-weight: normal;
+    text-underline-offset: 3px;
+}
+
+.topic-list .main-link a.title:hover {
+    text-decoration: underline;
+}
+
+.topic-list-item.unseen-topic .main-link a.title,
+.latest-topic-list-item.unseen-topic a.title,
+.category-topic-link.unseen-topic a.title {
+    font-weight: bold;
+}
+
+/* Numeri: stessa misura in tutte le colonne */
+.topic-list .topic-list-data.num * {
+    color: var(--primary) !important;
+    font-size: inherit;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+.topic-list .badge-notification:hover {
+    background: var(--danger) !important;
+    color: var(--primary) !important;
+}
+
+/* Dentro una categoria il suo nome è superfluo su ogni riga */
+.category .topic-list-body .badge-category:not(.--has-parent) {
+    display: none;
+}
+
+#list-area .show-more {
+    position: static;
+}
+
+#list-area .show-more .alert {
+    background-color: var(--highlight);
+}
+
+/* Indice categorie */
+.category-list tbody tr {
+    background-color: var(--new-lightgrey);
+}
+
+.category-list.with-topics .category {
+    border-left: 3px solid var(--highlight);
+}
+
+.category-list-item h3,
+.subcategory-list-item h3,
+.category-list tbody .category h3,
+.category-list tbody .category h4,
+.categories-list .category .category-description {
+    font-size: var(--font-down-1);
+}
+
+.categories-list .category .category-description,
+.category-list .topics {
+    color: var(--primary);
+}
+
+.category-list .category-text-title {
+    text-decoration: underline;
+}
 
 .category-list .featured-topic {
     margin-top: 3px;
@@ -198,595 +519,843 @@ nav.post-controls .actions button.create .d-icon {
     font-size: var(--font-down-2);
 }
 
-.category-list .parent-category .category-name {
-    color: rgb(255, 0, 0);
-    font-size: 14px;
-}
-
-.category-list .category-text-title {
-    text-decoration: underline;
-}
-
-.subcategory-list .parent-category .category-text-title {
-    text-decoration: none !important;
-}
-
-.category-list-item h3,
-.subcategory-list-item h3,
-.category-list-item .category-description td,
-.subcategory-list-item .category-description td {
-    font-family: var(--font-family-classic);
-    font-size: var(--font-down-1);
-}
-
-#whos-online {
-    font-family: var(--font-family-classic);
-    font-size: var(--font-down-1);
-    font-weight: bold;
-
-    span {
-        margin-right: 10px;
-    }
-}
-
-#whos-online a img {
-    border-radius: 100px;
-}
-
-.modal-footer .btn {
-    color: var(--primary) !important;
-}
-
-/* Header */
-.d-header {
-    background-color: rgba(25, 25, 25, 0.7);
-    backdrop-filter: blur(10px);
-}
-
-.d-header #site-logo {
-    padding-top: 1em;
-    padding-bottom: 1em;
-}
-
-.extra-info-wrapper .title-wrapper .header-title {
-    margin-bottom: 10px;
-}
-
-/* Forum Index */
-.category-list tbody .category h3,
-.category-list tbody .category h4 {
-    font-size: var(--font-down-1);
-}
-
-.categories-list .category .category-description {
-    font-size: var(--font-down-1);
-    color: var(--primary);
-}
-
-.category-list tbody tr {
-    background-color: var(--new-lightgrey);
-}
-
-.category-list.subcategories-with-subcategories tbody,
-.category-list.subcategories-with-subcategories tr,
-.category-list.subcategories-with-subcategories td {
+.category-list.subcategories-with-subcategories :is(tbody, tr, td) {
     border: none !important;
-    border-top: none !important;
 }
 
 .category-list.subcategories-with-subcategories tbody tr {
-    background-color: #3f4754;
+    background-color: var(--ngi-surface);
 }
 
-.timeline-container .topic-timeline .timeline-handle {
-    background-color: var(--highlight);
+/* 6. Topic e post
+   ========================================================================== */
+
+/* Un solo margine interno per tutti i riquadri del topic */
+.post-notice,
+.topic-map .topic-map__contents,
+.topic-status-info,
+.topic-timer-info,
+.small-action .small-action-desc,
+.more-topics__container .more-topics__list-title,
+.more-topics__container .more-topics__browse-more {
+    padding-inline: var(--ngi-gutter);
 }
 
-.badge-wrapper.bullet .badge-category-parent-bg,
-.badge-wrapper.bullet .badge-category-bg,
-.sidebar-section-link-wrapper .sidebar-section-link-prefix .prefix-span {
-    border: 1px solid black;
-    box-shadow: 2px 2px 0 #30353f, inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+/* Lo stesso margine fa anche da distanza fra una riga e l'altra */
+#main-outlet {
+    --below-topic-margin: var(--ngi-gutter);
 }
 
-.category-list.with-topics .category {
-    border-color: transparent;
+.list-controls .navigation-container {
+    row-gap: var(--ngi-gutter);
+    margin-bottom: var(--ngi-gutter);
 }
 
-.category-list th,
-.table-heading {
-    font-family: var(--font-family-classic);
-    font-size: var(--font-down-2);
+#topic-title {
+    margin-block: 0;
+    padding-bottom: 0;
 }
 
-/* Forum Thread List */
-.topic-list-body {
-    background-color: var(--new-lightgrey);
+#topic-title h1 {
+    margin-bottom: 4px;
 }
 
-.topic-list-main-link a.title,
-.topic-list .main-link a.title,
-.latest-topic-list-item .main-link a.title {
-    color: #fff;
-    text-decoration: underline;
-    font-family: var(--font-family-classic);
-    font-weight: normal;
+#reply-control .save-or-cancel {
+    align-items: stretch;
 }
 
-.topic-list-item.unseen-topic .topic-list-data a.title:not(.badge-notification),
-.latest-topic-list-item.unseen-topic a.title:not(.badge-notification),
-.category-topic-link.unseen-topic a.title:not(.badge-notification) {
-    font-weight: bold;
+.container.posts .with-topic-progress {
+    margin-top: var(--ngi-gutter);
 }
 
-.topic-list .topic-list-data {
-    padding: 5px;
+.topic-map {
+    margin-block: var(--ngi-gutter) 0;
+    padding-block: 0;
 }
 
-.topic-list-main-link,
-.topic-list .main-link,
-.latest-topic-list-item .main-link {
-    font-weight: bold;
-    font-size: var(--font-down-1);
+.more-topics__container {
+    margin-top: calc(var(--ngi-gutter) * 2);
 }
 
-.topic-list .topic-list-data {
-    font-weight: bold;
-    font-size: var(--font-down-1);
+.more-topics__container .more-topics__list-title {
+    margin-bottom: var(--ngi-gutter);
 }
 
-.topic-list .badge-notification:hover {
-    color: var(--primary) !important;
-    background: var(--danger) !important;
+#topic-footer-buttons ~ br {
+    display: none;
 }
 
-/* Forum Thread */
+/* "Sta rispondendo...": Discourse gli riserva una riga vuota. Qui sta sopra
+   allo spazio libero a sinistra dei pulsanti e non sposta niente */
+.topic-above-footer-buttons-outlet.presence {
+    display: flex;
+    align-items: center;
+    height: var(--ngi-bar-height);
+    margin: 0 0 calc(-1 * var(--ngi-bar-height));
+    padding: 0;
+    pointer-events: none;
+}
 
-.post-stream .gap {
-    display: none !important;
+@media (max-width: 924px) {
+    .topic-above-footer-buttons-outlet.presence {
+        margin: calc(-1 * var(--ngi-bar-height)) 0 0;
+    }
+}
+
+/* Tutte le righe del topic larghe quanto la colonna */
+.container.posts > .row {
+    max-width: 100%;
 }
 
 .topic-post {
-    padding: 10px 0 0 0;
+    padding: 10px 0 0;
+}
+
+.topic-avatar {
+    border-top: none;
 }
 
 .topic-body {
     border-top: none;
-    background: #3f4754;
-    font-family: var(--font-heritage) !important;
+    background: var(--ngi-surface);
 }
 
-.topic-avatar {
-    width: auto;
-    padding-top: 0;
-    border-top: none;
-    padding-right: 10px;
-}
-
-.quote .avatar {
+.post-stream .gap,
+.time-gap {
     display: none !important;
-}
-
-aside.quote {
-    margin-bottom: 2em;
-}
-
-aside.quote,
-aside.quote * {
-    background-color: var(--new-midgrey) !important;
 }
 
 .names span {
     font-size: var(--font-down-1);
-    text-decoration: underline;
 }
 
-.post-notice.new-user {
-    display: none;
+.names .first a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.names .second a,
+.names .user-title,
+.names .user-title a {
+    color: var(--primary-medium);
+    font-weight: normal;
 }
 
 .post-menu-area {
     margin: auto;
 }
 
-/* Menu & Buttons */
-img.avatar {
-    border-radius: 0;
+.topic-body hr {
+    border-top-color: var(--ngi-line);
 }
 
-.btn .d-icon {
-    color: var(--highlight);
+/* Citazioni e tabelle */
+aside.quote {
+    margin-bottom: 1.5em;
 }
 
-.nav-pills>li a.active,
-.nav-pills>li button.active,
-.btn-danger,
-.json-editor-btn-delete,
-.btn-danger .d-icon {
+aside.quote {
+    background-color: var(--d-post-aside-background);
+}
+
+mark {
+    background-color: var(--highlight-bg);
     color: var(--primary);
 }
 
-.btn.no-text .d-icon,
-.btn.json-editor-btn-delete .d-icon {
-    color: white;
+.quote .avatar {
+    display: none !important;
 }
 
-.list-controls .combo-box .combo-box-header {
-    border-color: transparent;
-    background: var(--primary-low);
-    font-size: var(--font-down-2);
+/* Anteprime dei link */
+aside.onebox {
+    margin-inline: 0;
+    background: var(--d-post-aside-background);
 }
 
-.time-gap {
+aside.onebox .source a {
+    color: var(--primary-medium);
+}
+
+/* Sondaggi: un contenitore vuoto in coda accorciava l'ultimo pulsante */
+.poll-buttons > :not(button, :has(button)) {
     display: none;
-    /* (fa cagare) */
 }
 
-/* Banned users - Nomi rossi */
-.user-suspended .names span,
-.user-suspended .names span a {
-    color: var(--highlight) !important;
+/* Avviso dello staff sopra al post */
+.post-notice {
+    margin-bottom: 0;
+    border-top: 0;
+    color: var(--primary);
 }
 
-.user-suspended .main-avatar {
-    filter: grayscale(1) brightness(0.2) contrast(0.5);
+.post-notice.custom {
+    background: var(--danger-low);
+    box-shadow: inset 3px 0 0 var(--highlight);
 }
 
-.user-suspended .user-title {
-    display: none !important;
+.post-notice .d-icon {
+    color: var(--ngi-red-text);
 }
 
-.emoji-picker img.emoji {
-    width: auto;
-    height: auto;
-    vertical-align: bottom;
+.post-notice a {
+    color: var(--primary);
+    text-decoration: underline;
 }
 
-img.emoji, img.emoji.only-emoji {
-  width: auto !important;
-  height: auto !important;
-  max-height: 24px;
+/* Post eliminati: tinta uniforme, comandi leggibili */
+.topic-post.deleted {
+    .topic-body,
+    .topic-avatar {
+        background: var(--danger-low);
+    }
+
+    .regular > .cooked {
+        background: transparent;
+    }
+
+    .topic-meta-data:not(.embedded-reply),
+    .topic-meta-data:not(.embedded-reply) .d-icon,
+    .post-action {
+        color: var(--ngi-red-text);
+    }
+
+    nav.post-controls,
+    nav.post-controls .btn,
+    nav.post-controls .btn .d-icon,
+    nav.post-controls button.reply.create .d-icon {
+        color: var(--primary);
+    }
 }
 
-.nav-pills>li a.active,
-.nav-pills>li button.active {
-    background-color: var(--highlight);
+/* Comandi del post */
+.discourse-no-touch nav.post-controls .fade-out {
+    opacity: 1;
 }
 
-/* Show more */
-
-#list-area .show-more {
-    position: static;
+.post-info.edits * {
+    color: var(--ngi-red-text) !important;
 }
 
-#list-area .show-more .alert {
-    background-color: var(--highlight);
+.discourse-reactions-counter .reactions-counter {
+    color: var(--primary-medium);
 }
 
-/* Sidebar */
+.discourse-no-touch .discourse-reactions-actions:not(.has-reacted, .my-post) :is(.discourse-reactions-double-button:hover, .discourse-reactions-reaction-button:hover .reaction-button) {
+    background-color: var(--highlight-high);
 
-.sidebar-wrapper {
-    background-color: var(--new-lightgrey);
+    .d-icon {
+        color: var(--primary);
+    }
 }
 
-.sidebar-section-header.btn {
-    border: none;
-}
-
-/* Select */
-
-.select-kit .select-kit-row.is-selected.is-highlighted,
-.select-kit .select-kit-row.is-highlighted,
-.select-kit .select-kit-row.is-selected,
-.select-kit .select-kit-collection:hover .select-kit-row.is-highlighted:hover,
-.autocomplete ul li a.selected,
-.discourse-no-touch .autocomplete ul li a:hover,
-.discourse-no-touch .autocomplete ul li a.btn-hover,
-.popup-menu .btn:hover {
-    background: var(--danger);
-}
-
-/* Fix scattini */
-
-div.topic-post img.emoji[src*=discourse-ngi-emojis] {
-    aspect-ratio: initial !important;
-}
-
-/* Hide email setting to prevent people with an obsession for getting spammed to completely obliterate our email provider credits, you fucking perverts */
-
-.control-group.pref-email-settings {
-    display: none !important;
-}
-
-.popup-menu .btn:focus {
-   background: var(--danger-hover);
-}
-
-/* user network vis plugin */
-
-.user-network-vis svg g text {
-    fill: #fff;
-    text-shadow: 1px 1px darkred;
-}
-
-/* Nonsensical border around "more" in sidebar */
-.sidebar-more-section-links-details-summary {
-    border: 0px;
-}
-
-/* Better contrast for deleted content */
-del {
-    color: var(--secondary) !important;
-    background: var(--danger-low-mid) !important;
-}
-
-.diff-del {
-    color: var(--secondary) !important;
-    background: var(--danger-low-mid) !important;
-}
-
-.deleted {
-    color: var(--secondary);
-    background: var(--danger-low-mid);
-}
-
-.-deleted {
-    color: var(--secondary);
-    background: var(--danger-low-mid);
-}
-
-span[title*='This user is a moderator'] {
-  display: none !important;
-}
-
-.topic-featured-link {
-    display: none !important;
-}
-
-/* Fix stili per Discourse 3.4.0 */
-
-.select-kit.combo-box.category-drop.has-selection .category-drop-header, .select-kit.combo-box.category-drop .category-drop-header[data-value=""], .select-kit.combo-box.tag-drop .tag-drop-header {
-    border: 1px solid #1f242a;
-}
-
-.nav-pills>li a.active:after, .nav-pills>li button.active:after {
+/* Riepilogo del topic */
+.topic-map,
+.topic-map.--op {
+    border-block: 0;
     background: transparent;
-}
-
-.btn, .select-kit .select-kit-header, .nav-pills>li>a, .nav-pills>li button, nav.post-controls .actions button, .nav-stacked a, .select-kit.combo-box.category-drop .category-drop-header[data-value=""], .select-kit .select-kit-header .selected-name, .badge-category__wrapper .badge-category {
-    font-weight: bold;
-    color: var(--primary) !important;
-}
-
-
-.btn-flat .d-icon, .json-editor-btn-collapse .d-icon, .d-modal.json-schema-editor-modal .je-ready .json-editor-btn-collapse .d-icon {
-  color: var(--primary);
-}
-.sidebar-section-link-wrapper .sidebar-section-link .sidebar-section-link-content-text {
-    color: var(--primary);
-}
-
-.sidebar-section-link-wrapper .sidebar-section-link.active {
-    background: rgba(0,0,0,0.2)
-}
-
-.sidebar-section-link-wrapper .sidebar-section-link .sidebar-section-link-suffix.icon.unread svg {
-    color: var(--highlight-high);
-    text-shadow: 1px 1px 1px var(--highlight-low);
-}
-
-.topic-list .num * {
-    color: var(--primary) !important;
-    font-weight: normal;
-    font-size: var(--font-down-1);
-}
-
-
-.category .topic-list-body .badge-category:not(.--has-parent) {
-    display: none;
-}
-
-.chat-composer-dropdown__trigger-btn {
-    border: none;
-}
-
-
-.topic-map {
-  background: transparent;
 }
 
 .topic-map .topic-map__contents {
-  padding-block: .5em;
-  flex-grow: 1;
-  background: var(--secondary-very-high);
-  margin-top: 0.8em;
+    flex-grow: 1;
+    max-width: none;
+    margin-block: 0;
+    padding-block: 0.5em;
+    background: var(--ngi-surface);
 }
 
 .topic-map__contents .topic-map__stats .fk-d-menu__trigger {
-  border-color: transparent;
+    border-color: transparent;
 }
 
 .topic-map .estimated-read-time {
-  color: var(--primary);
-  font-size: var(--font-down-1);
+    color: var(--primary);
+    font-size: var(--font-down-1);
 }
 
 .topic-map .estimated-read-time span:first-child {
-  font-size: var(--font-down-3);
-  color: var(--primary);
-}
-.archetype-private_message .current-user-post .regular.contents, .archetype-private_message .regular.contents {
-    background: inherit;
-    border: none;
+    font-size: var(--font-down-3);
 }
 
-.archetype-private_message .topic-map {
-    padding-top: 0;
-    padding-bottom: 0;
+.timeline-container .topic-timeline .timeline-handle {
+    background-color: var(--highlight);
 }
 
-.archetype-private_message .topic-map .participants, .archetype-private_message .topic-map section {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    padding-left: 0;
-    padding-right: 0;
+/* Azioni di moderazione (chiuso, diviso, spostato...) e timer: stessa
+   griglia e stesso fondo dei post */
+.small-action {
+    align-items: stretch;
+    margin-top: 10px;
+    background: var(--ngi-surface);
+
+    .topic-avatar,
+    .small-action-desc {
+        border-top: 0;
+    }
+
+    .topic-avatar {
+        align-items: center;
+        padding-block: 0;
+    }
+
+    .topic-avatar .d-icon {
+        color: var(--primary-medium);
+    }
+
+    .small-action-desc {
+        flex: 1 1 0;
+        color: var(--primary-medium);
+        font-size: var(--font-down-1);
+    }
+}
+
+.small-action.topic-post-visited {
     background: transparent;
 }
 
-.archetype-private_message .moderator .regular.contents {
-    background: var(--highlight);
-    border-color: var(--highlight);
+.topic-status-info:not(:empty),
+.topic-timer-info:not(:empty) {
+    display: flow-root;
+    margin-block: var(--ngi-gutter) 0;
+    border-top: 0;
+    background: var(--ngi-surface);
+
+    .topic-timer-heading,
+    .slow-mode-heading {
+        padding-block: 0.5em;
+        gap: 0.4em;
+    }
+
+    .topic-timer-modify,
+    .slow-mode-remove {
+        align-self: center;
+    }
 }
 
-.archetype-private_message .moderator .post-menu-area {
-    padding-bottom: .5em;
+/* Contatore dei post: frecce, menu e numero alti uguali */
+#topic-progress-wrapper {
+    align-items: stretch;
+    gap: var(--ngi-bar-gap);
+
+    > span,
+    .mobile-jump-buttons,
+    .topic-admin-menu-button-container {
+        display: flex;
+        align-items: stretch;
+        gap: var(--ngi-bar-gap);
+        height: auto;
+    }
+
+    .btn {
+        height: var(--ngi-bar-height);
+        min-width: var(--ngi-bar-height);
+        margin: 0;
+        background: var(--d-button-default-bg-color);
+        border: var(--d-button-default-border);
+    }
+
+    #topic-progress {
+        box-sizing: border-box;
+        height: var(--ngi-bar-height);
+        padding: 0 1em;
+        background: var(--ngi-control);
+        border-color: var(--ngi-control-border);
+        color: var(--primary);
+    }
+
+    #topic-progress .bg {
+        background: var(--highlight-bg);
+    }
+
+    #topic-progress .nums {
+        font-size: var(--font-0);
+    }
 }
 
-.topic-meta-data .post-infos {
-    
+/* Pulsanti in fondo al topic */
+#topic-footer-buttons {
+    max-width: none;
+
+    .topic-footer-main-buttons,
+    .topic-footer-main-buttons__actions {
+        gap: var(--ngi-bar-gap);
+    }
+
+    .btn,
+    .select-kit-header {
+        box-sizing: border-box;
+        height: var(--ngi-bar-height);
+        margin: 0;
+    }
 }
 
-#topic-footer-buttons .topic-notifications-button .reason .text, .more-topics__container .more-topics__list-title, .more-topics__container .more-topics__browse-more, .topic-timer-info .topic-timer-heading {
-    font-size: var(--font-down-2);
-    color: var(--primary);
+/* Messaggi privati */
+.archetype-private_message {
+    .regular.contents,
+    .current-user-post .regular.contents {
+        background: inherit;
+        border: none;
+    }
+
+    .topic-map {
+        padding-block: 0;
+    }
+
+    .topic-map :is(.participants, section) {
+        margin-bottom: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .moderator .regular.contents {
+        background: var(--danger-low);
+        border-color: transparent;
+    }
+
+    .moderator .post-menu-area {
+        padding-bottom: 0.5em;
+    }
 }
 
-.post-info.edits *, .user-menu .quick-access-panel .d-icon, .user-menu .quick-access-panel:hover .d-icon, .user-notifications-list .d-icon, .user-notifications-list:hover .d-icon {
-    color: var(--highlight-high) !important;
+/* 7. Header e sidebar
+   ========================================================================== */
+
+.d-header {
+    background-color: color-mix(in srgb, var(--header_background) 85%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--ngi-line);
 }
 
-.nav-pills {
-    gap: 0px;
+.d-header #site-logo {
+    padding-block: 1em;
 }
 
-.nav-pills li {
-    margin-right: -1px !important;
-    margin-bottom: -1px !important;
-    ;
-}
-
-.nav-pills li a {
-    border: none !important
-}
-
-.discourse-no-touch .btn:hover, .discourse-no-touch .d-modal.json-schema-editor-modal .je-ready button:hover, .d-modal.json-schema-editor-modal .je-ready .discourse-no-touch button:hover, .discourse-no-touch .d-modal.json-schema-editor-modal .je-ready .json-editor-btn-add:hover, .d-modal.json-schema-editor-modal .je-ready .discourse-no-touch .json-editor-btn-add:hover, .discourse-no-touch .btn.btn-hover, .discourse-no-touch .d-modal.json-schema-editor-modal .je-ready button.btn-hover, .d-modal.json-schema-editor-modal .je-ready .discourse-no-touch button.btn-hover, .discourse-no-touch .d-modal.json-schema-editor-modal .je-ready .btn-hover.json-editor-btn-add, .d-modal.json-schema-editor-modal .je-ready .discourse-no-touch .btn-hover.json-editor-btn-add {
-    background-color: var(--highlight-high);
-    color: var(--primary) !important;
-    border-radius: 0;
-}
-
-.discourse-no-touch .discourse-reactions-actions:not(.has-reacted):not(.my-post) .discourse-reactions-double-button:hover, .discourse-no-touch .discourse-reactions-actions:not(.has-reacted):not(.my-post) .discourse-reactions-reaction-button:hover .reaction-button {
-  background-color: var(--highlight-high);
-}
-
-.discourse-no-touch .discourse-reactions-actions:not(.has-reacted):not(.my-post) .discourse-reactions-double-button:hover .d-icon, .discourse-no-touch .discourse-reactions-actions:not(.has-reacted):not(.my-post) .discourse-reactions-reaction-button:hover .reaction-button .d-icon {
-  color: var(--primary);
-}
-
-.no-touch .chat-message-container:hover, .no-touch .chat-transcript:hover, .no-touch .chat-message-container.-active, .no-touch .-active.chat-transcript {
-  background: var(--primary-low);
-}
-
-.chat-message .chat-message-reaction {
-  background: var(--secondary-very-high) !important;
-}
-
-.chat-message .chat-message-reaction {
-  border-radius: 0;
-}
-
-.user-menu .quick-access-panel li a, .user-menu .quick-access-panel li .profile-tab-btn, .user-notifications-list li a, .user-notifications-list li .profile-tab-btn {
-  font-family: var(--font-family-alt);
-  font-weight: bold;
-  font-size: var(--font-down-1);
-  text-transform: Capitalize;
-}
-
-.empty-state .empty-state-title {
-  font-size: var(--font-down-1);
-}
-
-.empty-state .empty-state-body {
-  font-size: var(--font-down-2);
-  font-family: var(--font-family-alt);
-  font-weight: bold;
+.d-header-icons {
+    align-items: center;
+    gap: 4px;
 }
 
 .header-sidebar-toggle button {
     border: none;
 }
 
-.d-header-icons {
-    align-items: center;
+.custom-header-links .headerLink a {
+    color: var(--highlight);
+    font-family: var(--font-family-alt);
+    font-size: 0.8rem;
+    font-weight: 700;
 }
 
-.user-menu .quick-access-panel li a .item-description {
-      color: var(--primary-600);
+/* Attaccata al bordo della pagina, con le righe a tutta larghezza */
+.sidebar-wrapper {
+    margin-left: calc(-1 * var(--d-header-padding-x));
+    background-color: var(--d-sidebar-background);
 }
 
-#topic-footer-buttons .topic-notifications-button .reason .text, .more-topics__container .more-topics__list-title, .more-topics__container .more-topics__browse-more, .topic-timer-info .topic-timer-heading, .alert.alert-info, #whos-online span, .category-list .topics, .container.posts .timeline-container, #topic-footer-buttons .pinned-button .reason .text, #topic-footer-buttons .topic-notifications-button .reason .text, .select-kit .select-kit-row, #topic-footer-buttons .topic-notifications-button .reason .text, .more-topics__container .more-topics__list-title, .more-topics__container .more-topics__browse-more, .topic-timer-info .topic-timer-heading {
-      font-size: var(--font-down-1);
-    color: var(--primary-600);
-    font-family: var(--font-family-alt) !important;
-    text-transform: initial;
-    margin-bottom: .6em;
+/* Stessa barra scura dell'intestazione delle liste */
+.sidebar-section-header-wrapper {
+    background: var(--d-topic-list-header-background-color);
 }
 
-.select-kit.combo-box .select-kit-header {
-    border: 1px solid #1f242a;
-    background-color: var(--primary-low);
+.sidebar-section-header.btn,
+.sidebar-more-section-links-details-summary {
+    border: 0;
 }
 
-.topic-map .topic-map__contents {
-      margin-top: 0;
-    margin-bottom: 0;
-    padding-left: 0.8em;
-    padding-right: 0.8em;
+.sidebar-section-link {
+    font-size: var(--font-down-1-rem);
 }
 
-.login-right-side .d-button-label {
-    color: var(--secondary);
+.sidebar-section-link.active,
+.sidebar-section-link:hover {
+    box-shadow: inset 3px 0 0 var(--highlight);
 }
 
-.login-right-side .d-button-label:hover {
+.sidebar-section-link-wrapper .sidebar-section-link .sidebar-section-link-suffix.icon.unread svg {
+    color: var(--ngi-red-text);
+}
+
+.sidebar-footer-wrapper,
+.sidebar-footer-wrapper .sidebar-footer-container {
+    border-top: 0;
+    background: transparent;
+}
+
+.sidebar-footer-wrapper .sidebar-footer-container::before {
+    display: none;
+}
+
+/* 8. Menu utente e avvisi
+   ========================================================================== */
+
+.user-menu.revamped {
+    .menu-tabs-container {
+        padding-top: 0;
+        border-left: 0;
+        background: var(--new-midgrey);
+    }
+
+    .bottom-tabs {
+        border-top: 0;
+    }
+
+    .tabs-list .btn {
+        border: 0;
+        font-size: var(--font-0);
+    }
+
+    .tabs-list .btn .d-icon {
+        color: var(--primary-medium);
+    }
+
+    .tabs-list .btn:hover {
+        background-color: var(--d-hover);
+    }
+
+    .tabs-list .btn.active {
+        background-color: var(--highlight);
+    }
+
+    .tabs-list .btn.active .d-icon,
+    .tabs-list .btn:hover .d-icon {
+        background: transparent;
+        color: var(--primary);
+    }
+
+    #quick-access-profile .profile-tab-btn {
+        border: 0;
+    }
+
+    .quick-access-panel li:focus-within,
+    .quick-access-panel li:hover {
+        background-color: var(--d-hover);
+    }
+}
+
+:is(.user-menu .quick-access-panel, .user-notifications-list) {
+    li a,
+    li .profile-tab-btn {
+        font-family: var(--font-family-alt);
+        font-size: var(--font-down-1);
+        font-weight: bold;
+    }
+
+    .d-icon {
+        color: var(--ngi-red-text) !important;
+    }
+
+    li a .item-description {
+        color: var(--primary-medium);
+    }
+}
+
+.alert.alert-error {
+    background: var(--danger-low);
+    box-shadow: inset 3px 0 0 var(--highlight);
+}
+
+#whos-online {
+    font-size: var(--font-down-1);
+    font-weight: bold;
+
+    span {
+        margin-right: 10px;
+    }
+
+    a img {
+        border-radius: 100px;
+    }
+}
+
+/* Plugin user network vis */
+.user-network-vis svg g text {
+    fill: var(--primary);
+    text-shadow: 1px 1px darkred;
+}
+
+/* 9. Editor
+   ========================================================================== */
+
+.open .grippie {
+    background: var(--danger);
+}
+
+.d-editor-textarea-wrapper {
+    border-color: var(--ngi-control-border);
+}
+
+.d-editor-textarea-wrapper.in-focus {
+    border-color: var(--highlight);
+    outline: 1px solid var(--highlight);
+}
+
+.d-editor-button-bar .btn {
+    border-color: transparent;
+}
+
+#reply-control .composer-action-title .btn,
+#reply-control .reply-details .btn {
+    text-transform: none;
+}
+
+/* Sotto i 16px Safari su iOS zooma la pagina quando si tocca il campo.
+   Vale anche dove arriva il CSS desktop: tablet e telefoni in orizzontale */
+.ios-device :is(textarea, .ProseMirror, input[type="text"], input[type="search"]) {
+    font-size: 16px !important;
+}
+
+/* 10. Chat
+   ========================================================================== */
+
+.no-touch :is(.chat-message-container, .chat-transcript):is(:hover, .-active) {
+    background: var(--primary-low);
+}
+
+.chat-message .chat-message-reaction {
+    background: var(--secondary-very-high) !important;
+}
+
+.chat-composer-dropdown__trigger-btn {
+    border: none;
+}
+
+/* 11. Accesso, iscrizione e avviso dei cookie
+   ========================================================================== */
+
+/* L'header resta quello del forum */
+body.login-page .d-header,
+body.signup-page .d-header {
+    background-color: var(--header_background);
+}
+
+.login-fullpage,
+.signup-fullpage {
+    box-sizing: border-box;
+    padding: 20px var(--ngi-gutter);
+}
+
+/* Un riquadro solo, con la stessa barra scura in testa delle liste */
+.login-fullpage .login-body,
+.signup-fullpage .signup-body {
+    --ngi-card-gutter: 20px;
+    --content-border-color: var(--ngi-line);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    max-width: 440px;
+    padding: 0 0 var(--ngi-card-gutter);
+    border-top: 3px solid var(--highlight);
+    background: var(--ngi-surface);
+
+    .login-left-side {
+        max-width: none;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .login-welcome-header {
+        padding: 12px var(--ngi-card-gutter);
+        background: var(--ngi-control);
+    }
+
+    .login-title {
+        margin: 0;
+        font-size: var(--font-up-2);
+    }
+
+    /* Distanze regolari: 4px fra etichetta e campo, 15px fra i campi */
+    #login-form .input-group {
+        gap: 4px;
+        margin-bottom: 15px;
+    }
+
+    #login-form .input-group :is(input, label),
+    .login-page-cta .login-page-cta__buttons > *,
+    .signup-page-cta .signup-page-cta__buttons > * {
+        margin: 0;
+    }
+
+    .login-page-cta__buttons,
+    .signup-page-cta__buttons {
+        display: flex;
+        flex-flow: column;
+        gap: var(--ngi-gutter);
+    }
+
+    .login-page-cta__buttons > ::before,
+    .signup-page-cta__buttons > ::before {
+        display: none;
+    }
+
+    #login-form {
+        margin: 0;
+        padding: var(--ngi-card-gutter) var(--ngi-card-gutter) 0;
+    }
+
+    .login-page-cta,
+    .signup-page-cta {
+        padding: 0 var(--ngi-card-gutter);
+    }
+
+    /* Accessi alternativi: sotto al modulo, a tutta larghezza */
+    .login-right-side {
+        padding: 0;
+    }
+
+    .login-right-side::before {
+        display: none;
+    }
+
+    #login-buttons {
+        height: auto;
+        margin: 0;
+        padding: var(--ngi-card-gutter) var(--ngi-card-gutter) 0;
+    }
+
+    .btn-large,
+    .btn-social {
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        height: 38px;
+        padding-block: 0;
+        font-size: var(--font-0);
+    }
+
+    .btn-social {
+        border: var(--d-button-default-border);
+        background: var(--d-button-default-bg-color);
+        color: var(--d-button-default-text-color);
+    }
+
+    .btn-social .d-icon {
+        color: var(--d-button-default-icon-color);
+    }
+
+    /* Accanto all'etichetta: nascosto non lascia un buco sotto al campo */
+    #email-login-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .toggle-password-mask {
+        top: auto;
+        bottom: auto;
+        margin-top: 2em;
+    }
+}
+
+/* Etichette sempre leggibili sopra al campo, invece che dentro */
+.input-group,
+.input-group .user-field .controls {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label.alt-placeholder {
+    position: static !important;
+    order: -1;
+    margin-bottom: 4px;
+    padding: 0 !important;
+    background: none !important;
     color: var(--primary);
+    font-size: var(--font-down-1) !important;
+    font-weight: bold;
+}
+
+/* Passi dell'iscrizione */
+.signup-progress-bar {
+    --success: var(--highlight);
+    --success-low: transparent;
+}
+
+.signup-progress-bar__circle {
+    border-radius: 0;
+}
+
+.signup-body .signup-progress-bar {
+    margin: 0;
+    padding: 12px 20px 0;
+    background: var(--ngi-control);
 }
 
 .login-welcome-header .waving-hand {
     opacity: 0;
 }
 
-.login-welcome-header .login-title:after {
+.login-welcome-header .login-title::after {
+    content: "";
     display: inline-block;
-    content: ' ';
     width: 15px;
-    height: 15px;    
-    margin-left: 20px;
-    margin-bottom: 2px;
+    height: 15px;
+    margin: 0 0 2px 20px;
+    background-image: url("/plugins/discourse-ngi-emojis/images/asd2.gif");
     background-size: cover;
-    background-image: url('/plugins/discourse-ngi-emojis/images/asd2.gif');
-    -ms-transform: scale(2);
-    -o-transform: scale(2);
-    -webkit-transform: scale(2);
+    image-rendering: pixelated;
     transform: scale(2);
-    -ms-interpolation-mode: nearest-neighbor;   /* IE8+ */
-    image-rendering: -moz-crisp-edges;          /* Firefox */
-    image-rendering: -o-crisp-edges;            /* Opera */
-    image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
-    image-rendering: pixelated;                 /* Chrome */
-    image-rendering: optimizeSpeed;             /* stop smoothing, speeden up instead */
-    image-rendering: optimize-contrast;         /* CSS3 Proposed */
 }
 
-.chat-message img.emoji, .chat-message img.emoji.only-emoji {
-    max-height: 24px;
+/* Avviso dei cookie. La libreria scrive i suoi colori nella pagina dopo il
+   tema: senza !important vincerebbero quelli.
+   Una striscia in basso anche su mobile, dove di suo è un riquadro alto */
+.cc-window:is(.cc-banner, .cc-floating) {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 10px 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    padding: 12px max(var(--ngi-gutter), env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(var(--ngi-gutter), env(safe-area-inset-left));
+    border-top: 3px solid var(--highlight);
+    background-color: var(--ngi-control) !important;
+    color: var(--primary) !important;
+    font-family: var(--font-family-classic);
+    font-size: var(--font-down-1-rem);
+    line-height: var(--line-height-medium);
+
+    .cc-message {
+        flex: 1 1 200px;
+        max-width: none;
+        margin: 0;
+    }
+
+    .cc-link {
+        padding: 0;
+        color: var(--primary) !important;
+        opacity: 1;
+    }
+
+    .cc-compliance.cc-compliance {
+        flex: 0 0 auto;
+    }
+
+    .cc-btn {
+        min-width: 0;
+        padding: 8px 20px;
+        border: var(--d-button-primary-border) !important;
+        background-color: var(--d-button-primary-bg-color) !important;
+        color: var(--d-button-primary-text-color) !important;
+        font-size: var(--font-down-1-rem);
+    }
+
+    .cc-btn:hover {
+        background-color: var(--d-button-primary-bg-color--hover) !important;
+        text-decoration: none;
+    }
 }
 
-/* Restoring the old btn-flat class */
+/* 12. Elementi nascosti
+   ========================================================================== */
 
-.btn-flat {
-    background: rgba(0,0,0,0);
-    border: 0;
-    line-height: var(--line-height-small);
-    transition: var(--d-button-transition);
+/* Hide email setting to prevent people with an obsession for getting spammed to completely obliterate our email provider credits, you fucking perverts */
+.control-group.pref-email-settings,
+.post-notice.new-user,
+.user-suspended .user-title,
+.topic-featured-link,
+span[title*="This user is a moderator"] {
+    display: none !important;
 }
