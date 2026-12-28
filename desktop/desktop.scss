@@ -37,10 +37,6 @@ body {
     font-size: var(--font-up-1);
 }
 
-.extra-info-wrapper .header-title {
-    margin-bottom: 4px;
-}
-
 /* Tacca e barre di sistema: valgono 0 dove non ci sono */
 .d-header > .wrap,
 #main-outlet-wrapper {
@@ -207,7 +203,7 @@ nav.post-controls .actions button.reply {
 
 .post-actions .post-action {
     padding: 0 10px;
-    color: var(--ngi-red-text);
+    color: var(--primary);
     font-size: var(--font-down-1);
     font-weight: bold;
 }
