@@ -32,9 +32,6 @@ body {
     --onebox-shadow-color: transparent;
     --topic-timeline-border-color: color-mix(in srgb, var(--primary) 20%, transparent);
 
-    /* Rosso leggibile come testo sui fondi ardesia */
-    --ngi-red-text: color-mix(in srgb, var(--highlight) 45%, var(--primary));
-
     /* I colori di base arrivano dallo schema impostato in admin e qui non si
        toccano. Si correggono solo i toni intermedi che Discourse ricava da
        quelli (troppo chiari o grigio neutro), sempre partendo dallo schema */
@@ -126,20 +123,17 @@ body {
     --d-topic-list-data-padding-x: 5px;
     --d-topic-list-data-padding-inline-start: var(--ngi-gutter);
     --d-topic-list-data-padding-inline-end: var(--ngi-gutter);
-    --d-topic-list-header-background-color: var(--ngi-control);
     --d-topic-list-header-data-padding-y: 7px;
     --d-topic-list-header-data-padding-x: 5px;
-    --d-topic-list-header-text-color: var(--primary-medium);
 
     /* Header e sidebar */
     --d-header-icon-color: var(--primary);
     --d-sidebar-border-color: transparent;
     --d-sidebar-section-border-color: transparent;
     --d-sidebar-row-horizontal-padding: var(--ngi-gutter);
-    --sidebar-section-wrapper-padding: 0 0 var(--space-4);
+    --sidebar-section-wrapper-padding: var(--space-2) 0;
     --d-sidebar-link-color: var(--primary);
     --d-sidebar-link-icon-color: var(--primary-medium);
-    --d-sidebar-header-color: var(--primary-medium);
     --d-sidebar-highlight-background: color-mix(in srgb, var(--primary) 7%, transparent);
     --d-sidebar-active-background: rgba(0, 0, 0, 0.22);
     --d-sidebar-active-color: var(--primary);
@@ -238,7 +232,7 @@ img.avatar {
 /* Utenti bannati - nomi rossi */
 .user-suspended .names span,
 .user-suspended .names span a {
-    color: var(--ngi-red-text) !important;
+    color: var(--highlight) !important;
 }
 
 .user-suspended .main-avatar {
@@ -273,7 +267,6 @@ input:not([type="radio"]),
 textarea,
 .select-kit-header,
 .select-kit-body,
-.badge-notification,
 .chat-message-reaction,
 .discourse-reactions-picker,
 .fk-d-menu__inner-content {
@@ -382,12 +375,6 @@ nav.post-controls .actions button,
 .table-heading,
 .topic-list-header .topic-list-data {
     font-size: var(--font-down-2);
-    font-weight: bold;
-}
-
-.category-list thead,
-.topic-list-header {
-    background: var(--d-topic-list-header-background-color);
 }
 
 .topic-list-body {
@@ -493,11 +480,27 @@ nav.post-controls .actions button,
     border-left: 3px solid var(--highlight);
 }
 
+/* Più aria che nelle liste topic: ogni riga ha titolo, testo e sottocategorie */
+.category-list {
+    --d-topic-list-data-padding-y: 12px;
+}
+
+/* Nome, descrizione e sottocategorie in ordine di importanza */
 .category-list-item h3,
+.category-list tbody .category h3 {
+    font-size: var(--font-0);
+}
+
 .subcategory-list-item h3,
-.category-list tbody .category h3,
 .category-list tbody .category h4,
+.category-list.subcategories-with-subcategories tbody .category h3,
 .categories-list .category .category-description {
+    font-size: var(--font-down-1);
+}
+
+.category-list .category .badge-notification,
+.category-list .topics .badge-notification {
+    color: var(--primary-medium);
     font-size: var(--font-down-1);
 }
 
@@ -695,7 +698,7 @@ aside.onebox .source a {
 }
 
 .post-notice .d-icon {
-    color: var(--ngi-red-text);
+    color: var(--primary);
 }
 
 .post-notice a {
@@ -717,7 +720,7 @@ aside.onebox .source a {
     .topic-meta-data:not(.embedded-reply),
     .topic-meta-data:not(.embedded-reply) .d-icon,
     .post-action {
-        color: var(--ngi-red-text);
+        color: var(--primary);
     }
 
     nav.post-controls,
@@ -734,7 +737,7 @@ aside.onebox .source a {
 }
 
 .post-info.edits * {
-    color: var(--ngi-red-text) !important;
+    color: var(--highlight-high) !important;
 }
 
 .discourse-reactions-counter .reactions-counter {
@@ -930,6 +933,11 @@ aside.onebox .source a {
     padding-block: 1em;
 }
 
+/* Titolo e categoria del topic, quando si scorre */
+.extra-info-wrapper .title-wrapper .header-title {
+    margin-bottom: 10px;
+}
+
 .d-header-icons {
     align-items: center;
     gap: 4px;
@@ -952,11 +960,6 @@ aside.onebox .source a {
     background-color: var(--d-sidebar-background);
 }
 
-/* Stessa barra scura dell'intestazione delle liste */
-.sidebar-section-header-wrapper {
-    background: var(--d-topic-list-header-background-color);
-}
-
 .sidebar-section-header.btn,
 .sidebar-more-section-links-details-summary {
     border: 0;
@@ -972,7 +975,7 @@ aside.onebox .source a {
 }
 
 .sidebar-section-link-wrapper .sidebar-section-link .sidebar-section-link-suffix.icon.unread svg {
-    color: var(--ngi-red-text);
+    color: var(--highlight-high);
 }
 
 .sidebar-footer-wrapper,
@@ -992,7 +995,6 @@ aside.onebox .source a {
     .menu-tabs-container {
         padding-top: 0;
         border-left: 0;
-        background: var(--new-midgrey);
     }
 
     .bottom-tabs {
@@ -1005,19 +1007,18 @@ aside.onebox .source a {
     }
 
     .tabs-list .btn .d-icon {
-        color: var(--primary-medium);
+        color: var(--highlight);
     }
 
     .tabs-list .btn:hover {
-        background-color: var(--d-hover);
+        background-color: var(--primary-50);
     }
 
     .tabs-list .btn.active {
-        background-color: var(--highlight);
+        background-color: var(--header_background);
     }
 
-    .tabs-list .btn.active .d-icon,
-    .tabs-list .btn:hover .d-icon {
+    .tabs-list .btn.active .d-icon {
         background: transparent;
         color: var(--primary);
     }
@@ -1028,7 +1029,7 @@ aside.onebox .source a {
 
     .quick-access-panel li:focus-within,
     .quick-access-panel li:hover {
-        background-color: var(--d-hover);
+        background-color: var(--header_background);
     }
 }
 
@@ -1041,11 +1042,11 @@ aside.onebox .source a {
     }
 
     .d-icon {
-        color: var(--ngi-red-text) !important;
+        color: var(--highlight-high) !important;
     }
 
     li a .item-description {
-        color: var(--primary-medium);
+        color: var(--primary-600);
     }
 }
 
@@ -1085,8 +1086,8 @@ aside.onebox .source a {
 }
 
 .d-editor-textarea-wrapper.in-focus {
-    border-color: var(--highlight);
-    outline: 1px solid var(--highlight);
+    border-color: var(--ngi-control-border);
+    outline: none;
 }
 
 .d-editor-button-bar .btn {
