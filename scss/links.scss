@@ -1,11 +1,10 @@
 /* Link, avatar ed emoji */
-
 a:visited {
     color: var(--primary-medium);
 }
 
-a:hover,
-a:active {
+a:not(.btn):hover,
+a:not(.btn):active {
     color: #ff0 !important;
 }
 
@@ -35,13 +34,20 @@ img.avatar {
 }
 
 /* Emoji: rispetta le proporzioni di quelle NGI ed evita gli scatti in lettura */
-img.emoji,
-img.emoji.only-emoji,
+:is(.cooked, .d-editor-preview, .discourse-reactions-actions, .discourse-reactions-picker) img.emoji,
+:is(.cooked, .d-editor-preview) img.emoji.only-emoji,
 .chat-message img.emoji,
 .chat-message img.emoji.only-emoji {
     width: auto !important;
     height: auto !important;
     max-height: 24px;
+}
+
+/* Nei titoli e nelle categorie seguono il testo e non allargano la riga */
+:is(.title, .fancy-title, .badge-category, .category-name, .select-kit) img.emoji {
+    width: auto;
+    height: 1.2em;
+    vertical-align: middle;
 }
 
 .emoji-picker img.emoji {

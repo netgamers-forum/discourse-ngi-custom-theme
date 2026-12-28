@@ -1,9 +1,20 @@
+@use "lib/viewport";
+
 /* Accesso e iscrizione */
 
 /* L'header resta quello del forum */
 body.login-page .d-header,
 body.signup-page .d-header {
     background-color: var(--header_background);
+}
+
+/* Avviso generale staccato dall'header e dai bordi, come nelle altre pagine */
+body:is(.login-page, .signup-page) .global-notice {
+    margin: var(--ngi-gutter) 0 0;
+
+    @include viewport.until(sm) {
+        margin: 0 var(--ngi-gutter);
+    }
 }
 
 .login-fullpage,
@@ -90,8 +101,15 @@ body.signup-page .d-header {
         padding: var(--ngi-card-gutter) var(--ngi-card-gutter) 0;
     }
 
+    /* Stessa misura anche da mobile, dove Discourse le cambia */
+    .login-page-cta__no-account-yet,
+    .signup-page-cta__existing-account {
+        font-size: var(--font-down-1);
+        line-height: var(--line-height-medium);
+    }
+
     .btn-large,
-    .btn-social {
+    #login-buttons .btn-social {
         justify-content: center;
         box-sizing: border-box;
         width: 100%;
@@ -120,7 +138,10 @@ body.signup-page .d-header {
     .toggle-password-mask {
         top: auto;
         bottom: auto;
-        margin-top: 2em;
+        box-sizing: border-box;
+        height: var(--ngi-bar-height);
+        margin-top: calc(var(--font-down-1) * 1.2 + 4px);
+        padding-block: 0;
     }
 }
 
@@ -139,6 +160,7 @@ body.signup-page .d-header {
     background: none !important;
     color: var(--primary);
     font-size: var(--font-down-1) !important;
+    line-height: 1.2;
     font-weight: bold;
 }
 
@@ -148,13 +170,14 @@ body.signup-page .d-header {
     --success-low: transparent;
 }
 
-.signup-progress-bar__circle {
+.signup-progress-bar .signup-progress-bar__segment .signup-progress-bar__circle {
     border-radius: 0;
+    transform: none;
 }
 
 .signup-body .signup-progress-bar {
     margin: 0;
-    padding: 12px 20px 0;
+    padding: 12px var(--ngi-card-gutter) 0;
     background: var(--ngi-control);
 }
 

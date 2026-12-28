@@ -1,0 +1,61 @@
+/* Colori derivati dallo schema impostato in admin. Stanno insieme alle regole e
+   non in color_definitions.scss: quello Discourse lo serve a parte, e dopo un
+   aggiornamento può restare indietro.
+   Anche su body: Discourse ridichiara lì una parte delle variabili, e quelle
+   più vicine all'elemento vincono */
+
+:root,
+body {
+    /* Superfici, dalla più scura alla più chiara */
+    --ngi-control: #2c3138;
+    --new-midgrey: #363c44;
+    --new-darkgrey: #3d444e;
+    --ngi-surface: #3f4754;
+    --new-lightgrey: #555d6a;
+    --ngi-surface-hover: color-mix(in srgb, var(--new-lightgrey) 94%, var(--primary));
+
+    /* Sfondo della pagina: quelle d'errore lo usano senza averlo definito */
+    --d-content-background: var(--secondary);
+
+    /* Un solo colore per tutte le linee */
+    --ngi-line: rgb(0, 0, 0, 0.22);
+    --ngi-control-border: #1f242a;
+    --content-border-color: var(--ngi-line);
+    --table-border-color: var(--ngi-line);
+    --d-nav-border-color--active: var(--ngi-control-border);
+    --onebox-border-color: var(--ngi-line);
+    --onebox-shadow-color: transparent;
+    --input-border-color: var(--ngi-control-border);
+    --topic-timeline-border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+
+    /* I colori di base arrivano dallo schema impostato in admin e qui non si
+       toccano. Si correggono solo i toni intermedi che Discourse ricava da
+       quelli (troppo chiari o grigio neutro), sempre partendo dallo schema */
+    --danger-low: color-mix(in srgb, var(--danger) 28%, var(--secondary));
+    --danger-low-mid: var(--danger-low);
+    --primary-medium: color-mix(in srgb, var(--primary) 75%, var(--secondary));
+    --primary-600: var(--primary-medium);
+    --primary-med-or-secondary-high: var(--primary-medium);
+    --primary-very-low: var(--new-midgrey);
+    --primary-low: color-mix(in srgb, var(--new-lightgrey) 60%, var(--secondary));
+    --secondary-very-high: color-mix(in srgb, var(--new-lightgrey) 40%, var(--secondary));
+    --tertiary-very-low: var(--new-darkgrey);
+    --tertiary-low: var(--primary-low);
+    --d-hover: var(--new-lightgrey);
+    --d-selected: var(--danger);
+    --highlight-bg: var(--highlight);
+
+    /* Palette del forum: ardesia, bianco e rosso. Le conferme, verdi in
+       Discourse, diventano bianche */
+    --success: var(--primary);
+    --success-hover: var(--primary-medium);
+    --success-medium: var(--primary-medium);
+    --success-low: var(--new-lightgrey);
+
+    /* Icone dei social nei colori del forum */
+    --facebook: var(--primary);
+    --twitter: var(--primary);
+    --instagram: var(--primary);
+    --github: var(--primary);
+    --discord: var(--primary);
+}

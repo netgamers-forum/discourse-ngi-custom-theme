@@ -1,11 +1,17 @@
 @use "lib/viewport";
 
 /* Header */
-
 .d-header {
+    /* Altezze e icone sono in em: restano legate alla misura della pagina */
+    font-size: 1rem;
     background-color: color-mix(in srgb, var(--header_background) 85%, transparent);
     backdrop-filter: blur(10px);
     box-shadow: 0 1px 0 var(--ngi-line);
+}
+
+/* Anche le pagine d'errore, che non hanno il resto dell'interfaccia */
+.no-ember .d-header {
+    height: 3.25em;
 }
 
 .d-header #site-logo {
@@ -63,6 +69,7 @@
 
     /* Menu a sinistra, poi logo, poi il resto: le icone entrano nella stessa riga
        del logo e si dispongono con "order", senza posizioni fisse */
+
     .d-header .panel,
     .d-header .d-header-icons {
         display: contents;
@@ -89,7 +96,18 @@
     }
 
     .extra-info-wrapper .topic-link,
-    #topic-title h1 a {
-        font-size: var(--font-down-1);
+    #topic-title h1 {
+        font-size: var(--font-0);
     }
+}
+
+/* Un tag che non ci sta sparisce intero, invece di ridursi al quadratino */
+.extra-info .topic-header-extra .discourse-tags {
+    height: 1.2em;
+    white-space: normal;
+    overflow: hidden;
+}
+
+.extra-info .topic-header-extra .discourse-tag {
+    flex: 0 0 auto;
 }

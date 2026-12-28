@@ -1,7 +1,6 @@
 @use "lib/viewport";
 
 /* Editor */
-
 .open .grippie {
     background: var(--danger);
 }
@@ -26,6 +25,7 @@
 
 /* Sotto i 16px Safari su iOS zooma la pagina quando si tocca il campo.
    Vale anche dove arriva il CSS desktop: tablet e telefoni in orizzontale */
+
 .ios-device :is(textarea, .ProseMirror, input[type="text"], input[type="search"]) {
     font-size: 16px !important;
 }
@@ -57,9 +57,43 @@
     }
 
     /* Da qui in su a destra dei post c'è la timeline */
-    @media (min-width: 925px) {
+    @media (width >= 925px) {
         #reply-control:not(.fullscreen) {
-            right: calc(max(var(--ngi-side), env(safe-area-inset-right)) + 7em) !important;
+            right: calc(max(var(--ngi-side), env(safe-area-inset-right)) + var(--ngi-timeline-column)) !important;
         }
     }
+}
+
+/* Finestra delle revisioni */
+#revision-footer-buttons {
+    flex-wrap: wrap;
+}
+
+.d-modal.history-modal .d-modal__footer :is(.revision-controls--back, .revision-controls--forward) {
+    gap: var(--space-2);
+}
+
+.d-modal #revision-footer-buttons button.btn {
+    min-width: max-content;
+    font-size: var(--font-down-2);
+}
+
+/* Categoria e tag affiancati: stessa altezza del titolo */
+#reply-control .title-and-category .select-kit-header {
+    box-sizing: border-box;
+    min-height: var(--ngi-bar-height);
+    padding-block: 0;
+}
+
+#reply-control .title-and-category .select-kit-header :is(.badge-category__wrapper, .name, .formatted-selection) {
+    font-size: var(--font-down-2);
+}
+
+#reply-control .title-and-category :is(.category-input, .tags-input) {
+    margin-bottom: var(--space-2);
+}
+
+#reply-control .title-and-category .mini-tag-chooser {
+    display: block;
+    margin-bottom: 0;
 }

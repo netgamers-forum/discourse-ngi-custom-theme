@@ -1,5 +1,4 @@
 /* Chat */
-
 .no-touch :is(.chat-message-container, .chat-transcript):is(:hover, .-active) {
     background: var(--primary-low);
 }

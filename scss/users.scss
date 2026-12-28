@@ -2,9 +2,59 @@
 
 /* Schede utente */
 
+/* Menu del profilo alti come tutti gli altri pulsanti */
+.user-navigation {
+    --nav-space: 0px;
+}
+
+.user-navigation-secondary {
+    margin-top: var(--ngi-gutter);
+}
+
+.new-user-wrapper .user-navigation .nav-pills li a {
+    font-size: var(--font-down-2);
+}
+
+.new-user-wrapper .user-navigation-primary .d-icon {
+    font-size: var(--font-0);
+}
+
+.new-user-wrapper .user-content-wrapper .user-content,
+.new-user-wrapper .new-user-content-wrapper .user-content {
+    margin-top: calc(var(--ngi-gutter) * 2);
+}
+
+.user-messages-page .user-content table {
+    margin-top: 0;
+}
+
+.user-preferences .control-group .control-label {
+    margin-bottom: 5px;
+}
+
+/* Scheda utente: il nome conta più dello username */
+#user-card .names__primary {
+    font-size: var(--font-up-1);
+}
+
+#user-card .names__secondary {
+    font-size: var(--font-down-1);
+}
+
+/* L'ora sta sul margine della riga e non tocca il titolo */
+.user-notifications-list li.notification .relative-date {
+    margin-right: 0;
+    padding-left: var(--ngi-gutter);
+}
+
 @include viewport.from(sm) {
+    /* Testo sotto al titolo: largo quanto l'avatar più il suo margine */
+    .user-stream .user-stream-item :is(.excerpt, .user-stream-item-actions) {
+        margin-left: calc(48px + 0.5em);
+    }
+
     #user-card .metadata h3 {
-        padding-right: 10px;
+        padding-right: var(--ngi-gutter);
     }
 
     /* Fix for discourse-flair-silenced */
@@ -46,4 +96,35 @@
             display: none;
         }
     }
+}
+
+@include viewport.until(sm) {
+    .user-main .details .primary {
+        row-gap: var(--ngi-gutter);
+    }
+
+    .user-main .details .primary-textual {
+        padding-bottom: 0;
+    }
+
+    .user-main .details .controls ul {
+        margin-bottom: var(--ngi-gutter);
+    }
+}
+
+@include viewport.until(sm) {
+    .top-section > .top-sub-section:last-child,
+    .top-section.stats-section ul {
+        margin-bottom: 0;
+    }
+}
+
+/* Nome a metà dell'avatar, sulla riga dei numeri */
+.directory-table .user-info .user-detail {
+    justify-content: center;
+}
+
+.pref-email > .controls {
+    margin-top: 3px;
+    font-size: var(--font-down-1);
 }

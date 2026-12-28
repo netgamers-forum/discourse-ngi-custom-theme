@@ -2,10 +2,15 @@
 
 /* Liste topic */
 
+/* Intestazioni uguali in tutte le tabelle */
 .category-list th,
 .table-heading,
+.directory-table__column-header,
 .topic-list-header .topic-list-data {
-    font-size: var(--font-down-2);
+    color: var(--primary);
+    font-family: var(--font-family-classic);
+    font-size: var(--font-down-1);
+    font-weight: normal;
 }
 
 .topic-list-body {
@@ -54,10 +59,6 @@
     font-size: var(--d-topic-list-title-font-size);
 }
 
-.topic-list .link-bottom-line {
-    opacity: 0.8;
-}
-
 .topic-list .main-link a.title,
 .latest-topic-list-item .main-link a.title {
     padding-block: 0;
@@ -74,6 +75,35 @@
 .latest-topic-list-item.unseen-topic a.title,
 .category-topic-link.unseen-topic a.title {
     font-weight: bold;
+}
+
+/* Categoria, date e numeri un gradino sotto il titolo */
+.topic-list .link-bottom-line,
+.topic-list .discourse-tags,
+.topic-list .discourse-tag,
+.topic-list .topic-item-stats,
+.topic-list-body .topic-list-data.num {
+    --font-0: var(--font-down-2);
+    --font-down-1: var(--font-down-2);
+    font-size: var(--font-down-2);
+}
+
+.topic-item-stats__category-tags {
+    display: flex;
+    align-items: center;
+}
+
+.topic-list .badge-notification.new-topic {
+    top: 0;
+    padding-block: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.topic-list button.bulk-select {
+    font-size: inherit;
+    line-height: 1;
+    vertical-align: middle;
 }
 
 /* Numeri: stessa misura in tutte le colonne */
@@ -147,11 +177,44 @@
 }
 
 @include viewport.until(sm) {
+    /* Discourse da mobile ingrandisce titoli e numeri delle liste: qui hanno
+       le stesse misure del desktop */
+
+    .topic-list {
+        --font-up-1: var(--font-down-1);
+        --font-up-1-rem: var(--font-down-1);
+        --font-up-2: var(--font-down-1);
+        --font-up-2-rem: var(--font-down-1);
+    }
+
     .list-controls .nav-pills .list-control-toggle-link-trigger {
         padding: 0.5em;
         border: 1px solid var(--ngi-control-border);
         background: var(--ngi-control);
         font-size: var(--font-down-2);
+    }
+
+    /* La categoria segue il titolo, la data resta in fondo alla riga: così sta
+       alla stessa altezza con titoli di una o due righe */
+
+    .topic-list .topic-item-metadata.right {
+        display: grid;
+        grid-template: auto 1fr / 1fr auto;
+        min-height: 48px;
+    }
+
+    .topic-list .topic-item-metadata .topic-item-stats {
+        grid-column: 1 / -1;
+        align-items: start;
+    }
+
+    .topic-list .topic-item-metadata .topic-item-stats .activity {
+        align-self: end;
+    }
+
+    .topic-list .topic-item-metadata .main-link {
+        width: auto;
+        padding-right: var(--ngi-gutter);
     }
 
     .topic-list .topic-list-data {

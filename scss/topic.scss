@@ -13,6 +13,10 @@
     padding-inline: var(--ngi-gutter);
 }
 
+.topic-navigation.with-timeline {
+    margin-top: var(--ngi-gutter);
+}
+
 /* Lo stesso margine fa anche da distanza fra una riga e l'altra */
 #main-outlet {
     --below-topic-margin: var(--ngi-gutter);
@@ -28,15 +32,25 @@
     padding-bottom: 0;
 }
 
-#topic-title h1 {
-    margin-bottom: 4px;
+#topic-title h1,
+.private_message #topic-title h1 {
+    margin-bottom: 0;
+}
+
+#topic-title .title-wrapper .topic-category:has(.badge-category, .discourse-tag) {
+    margin-top: 4px;
+}
+
+/* Categoria e tag sono la stessa riga: stessa misura */
+#topic-title .topic-category {
+    font-size: var(--font-down-1);
 }
 
 #reply-control .save-or-cancel {
     align-items: stretch;
 }
 
-.container.posts .with-topic-progress {
+.container.posts :is(.with-topic-progress, .topic-navigation:not(.with-timeline)) {
     margin-top: var(--ngi-gutter);
 }
 
@@ -49,6 +63,10 @@
     margin-top: calc(var(--ngi-gutter) * 2);
 }
 
+.more-topics__container .topic-list {
+    margin-bottom: var(--ngi-gutter);
+}
+
 .more-topics__container .more-topics__list-title {
     margin-bottom: var(--ngi-gutter);
 }
@@ -57,20 +75,26 @@
     display: none;
 }
 
-/* "Sta rispondendo...": Discourse gli riserva una riga vuota. Qui sta sopra
-   allo spazio libero a sinistra dei pulsanti e non sposta niente */
+/* "Sta rispondendo...": Discourse gli riserva una riga vuota. Qui usa lo spazio
+   libero e non sposta niente: a destra dei pulsanti su desktop, a sinistra del
+   contatore dei post su mobile */
+
 .topic-above-footer-buttons-outlet.presence {
     display: flex;
+    justify-content: flex-end;
+    box-sizing: border-box;
     align-items: center;
     height: var(--ngi-bar-height);
     margin: 0 0 calc(-1 * var(--ngi-bar-height));
-    padding: 0;
+    padding: 0 var(--ngi-timeline-column) 0 0;
     pointer-events: none;
 }
 
-@media (max-width: 924px) {
+@media (width <= 924px) {
     .topic-above-footer-buttons-outlet.presence {
-        margin: calc(-1 * var(--ngi-bar-height)) 0 0;
+        justify-content: flex-start;
+        padding: 0;
+        margin: calc(-1 * (var(--ngi-bar-height) + var(--ngi-gutter))) 0 var(--ngi-gutter);
     }
 }
 
@@ -80,8 +104,15 @@
 }
 
 .topic-post {
-    padding: 10px 0 0;
+    padding: var(--ngi-gutter) 0 0;
 }
+
+/* Nome e data sono la stessa riga: stessa misura */
+.topic-body .topic-meta-data {
+    font-size: var(--font-down-1);
+}
+
+
 
 .topic-avatar {
     border-top: none;
@@ -97,7 +128,7 @@
     display: none !important;
 }
 
-.names span {
+.topic-body .names span {
     font-size: var(--font-down-1);
 }
 
@@ -237,7 +268,12 @@ aside.onebox .source a {
 }
 
 .topic-map__contents .topic-map__stats .fk-d-menu__trigger {
+    border-inline: 0;
     border-color: transparent;
+}
+
+.topic-map__stats .fk-d-menu__trigger span {
+    line-height: var(--line-height-small);
 }
 
 .topic-map .estimated-read-time {
@@ -255,9 +291,10 @@ aside.onebox .source a {
 
 /* Azioni di moderazione (chiuso, diviso, spostato...) e timer: stessa
    griglia e stesso fondo dei post */
+
 .small-action {
     align-items: stretch;
-    margin-top: 10px;
+    margin-top: var(--ngi-gutter);
     background: var(--ngi-surface);
 
     .topic-avatar,
@@ -281,12 +318,69 @@ aside.onebox .source a {
     }
 }
 
+/* Riga di moderazione e riga del timer: stessa altezza, stesse icone */
+.small-action .small-action-desc {
+    align-items: center;
+    padding-block: 0.25em;
+}
+
+.small-action :is(.small-action-contents, .small-action-buttons) {
+    align-items: center;
+    padding-top: 0;
+}
+
+.small-action .small-action-contents [data-user-card] {
+    margin-top: 0;
+}
+
+.small-action-buttons .btn,
+.topic-timer-modify .btn {
+    box-sizing: border-box;
+    width: var(--ngi-bar-height);
+    height: var(--ngi-bar-height);
+    margin: 0;
+    padding: 0;
+}
+
+.topic-timer-info .topic-timer-heading {
+    min-height: calc(var(--ngi-bar-height) + 0.5em);
+    padding-block: 0;
+}
+
+/* Contenitori vuoti che aggiungevano spazio in fondo ai post */
+.post-actions:not(:has(*)) {
+    margin: 0;
+}
+
+nav.post-controls .btn.show-replies {
+    min-height: var(--ngi-bar-height);
+    font-size: var(--font-down-2);
+}
+
+.embedded-posts .post-info.arrow,
+.quote-controls .btn .d-icon {
+    color: var(--primary-medium);
+}
+
+.embedded-posts .collapse-up {
+    box-sizing: border-box;
+    height: var(--ngi-bar-height);
+}
+
+.cooked :is(th, td) {
+    padding-inline: 0.5em;
+}
+
+.topic-body .cooked div.poll-outer .poll .poll-container li {
+    font-size: var(--font-0);
+}
+
 .small-action.topic-post-visited {
     background: transparent;
 }
 
-.topic-status-info:not(:empty),
-.topic-timer-info:not(:empty) {
+.topic-status-info:has(*),
+.topic-timer-info:has(*) {
     display: flow-root;
     margin-block: var(--ngi-gutter) 0;
     border-top: 0;
@@ -311,7 +405,7 @@ aside.onebox .source a {
         width: var(--ngi-user-column);
         height: auto;
         margin-bottom: 0 !important;
-        padding: 40px var(--ngi-gutter) 10px;
+        padding: calc(var(--ngi-post-head) + var(--ngi-gutter)) var(--ngi-gutter) var(--ngi-gutter);
         background-color: var(--new-lightgrey);
     }
 
@@ -319,11 +413,23 @@ aside.onebox .source a {
         flex: 1 1 0;
         min-width: 0;
         padding-top: 0;
-        font-size: var(--font-down-1);
+        font-size: var(--font-0);
     }
 
+    /* Nome e data in alto, testo in linea con l'avatar */
     .topic-body .topic-meta-data {
-        padding: 0.5em var(--topic-body-width-padding) 0.25em;
+        box-sizing: border-box;
+        min-height: var(--ngi-post-head);
+        padding: var(--ngi-gutter) var(--topic-body-width-padding) 0;
+    }
+
+    .topic-body .cooked {
+        margin-top: 0;
+        padding-top: var(--ngi-gutter);
+    }
+
+    .topic-body .regular {
+        padding-bottom: var(--ngi-gutter);
     }
 
     /* Larghezza dell'avatar, così il badge del gruppo resta sul suo angolo */
@@ -341,7 +447,6 @@ aside.onebox .source a {
         z-index: 10;
         left: calc(var(--ngi-gutter) - var(--ngi-user-column));
         max-width: calc(var(--ngi-user-column) - var(--ngi-gutter) * 2);
-        margin-top: 5px;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -351,13 +456,12 @@ aside.onebox .source a {
         .topic-avatar {
             flex: 0 0 auto;
             width: auto;
-            padding: 10px;
+            padding: var(--ngi-gutter);
         }
 
         .topic-body .names span.first {
             position: static;
             max-width: none;
-            margin-top: 0;
         }
     }
 
@@ -366,7 +470,7 @@ aside.onebox .source a {
     }
 
     .embedded-posts.bottom {
-        margin: 10px;
+        margin: var(--ngi-gutter);
         padding: 0;
 
         .row {
@@ -385,7 +489,7 @@ aside.onebox .source a {
     .small-action.topic-post-visited .topic-post-visited-line {
         width: 100%;
         max-width: none;
-        margin-top: 10px;
+        margin-top: 0;
     }
 
     .contents img.emoji[src*="discourse-ngi-emojis"] {
@@ -411,7 +515,7 @@ aside.onebox .source a {
     }
 
     .post-actions .post-action {
-        padding: 0 10px;
+        padding: 0 var(--ngi-gutter);
         color: var(--primary);
         font-size: var(--font-down-1);
         font-weight: bold;
@@ -441,31 +545,31 @@ aside.onebox .source a {
     }
 
     /* Riepilogo e piede del topic */
-    .topic-map {
-        padding-left: 0 !important;
+    body:not(.archetype-private_message) .topic-map {
+        padding-left: 0;
     }
 
     .topic-map .topic-map__contents .topic-map__stats {
-        margin: 0.25em !important;
+        margin: 0 !important;
     }
 
     .topic-map__contents .topic-map__stats .fk-d-menu__trigger {
-        padding: revert !important;
+        padding: 0 !important;
     }
 
     .show-summary {
         margin-bottom: 0 !important;
     }
 
-    @media screen and (min-width: 925px) {
+    @media screen and (width >= 925px) {
         .container.posts {
-            grid-template-columns: minmax(0, 1fr) auto !important;
+            grid-template-columns: minmax(0, 1fr) var(--ngi-timeline-column) !important;
         }
 
         /* Allinea i pulsanti finali al bordo dei post, non alla timeline */
         #topic-footer-buttons {
             box-sizing: border-box;
-            padding-right: 7em;
+            padding-right: var(--ngi-timeline-column);
         }
     }
 
@@ -494,16 +598,8 @@ aside.onebox .source a {
 
 @include viewport.until(sm) {
     /* Stesse distanze del desktop in testa alla pagina */
-    .mobile-view #main-outlet {
+    html:not(.has-full-page-chat) #main-outlet-wrapper #main-outlet {
         padding-top: var(--main-outlet-padding-top);
-    }
-
-    #topic-title {
-        margin-bottom: var(--ngi-gutter);
-    }
-
-    #topic-title .title-wrapper .topic-category {
-        margin-top: 0;
     }
 
     .container.posts,
@@ -512,20 +608,25 @@ aside.onebox .source a {
         border: none;
     }
 
-    .topic-post {
+    .topic-post article {
         padding: 0;
     }
 
-    .topic-post article {
-        padding: 0 0 8px;
+    .topic-avatar {
+        padding: var(--ngi-gutter) 0 0 var(--ngi-gutter);
     }
 
-    .topic-avatar {
-        padding: 10px 0 0 10px;
+    .topic-body .topic-meta-data {
+        align-items: center;
+    }
+
+    /* L'avatar di chi si cita non alza la riga del nome */
+    .reply-to-tab .avatar {
+        margin-block: -4px;
     }
 
     .topic-body {
-        padding: 10px;
+        padding: var(--ngi-gutter);
     }
 
     .contents img.emoji[src*="discourse-ngi-emojis"] {
@@ -549,4 +650,9 @@ aside.onebox .source a {
     .small-action .topic-avatar {
         padding: 0;
     }
+}
+
+/* "Back" sulla stessa verticale del contatore, senza toccarlo */
+.progress-back-container {
+    margin: 0 0 var(--ngi-bar-gap);
 }

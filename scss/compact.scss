@@ -3,7 +3,7 @@
 /* Telefoni in orizzontale e tablet piccoli */
 
 @include viewport.from(sm) {
-    @media (max-width: 767px), (max-height: 500px) {
+    @media (width <= 767px), (height <= 500px) {
         :root,
         body {
             --ngi-user-column: 92px;
@@ -29,7 +29,7 @@
     }
 
     /* Poca altezza: si recupera spazio in verticale */
-    @media (max-height: 500px) {
+    @media (height <= 500px) {
         .d-header {
             height: 48px;
         }

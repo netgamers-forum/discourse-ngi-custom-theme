@@ -3,6 +3,7 @@
 /* Avviso dei cookie. La libreria scrive i suoi colori nella pagina dopo il
    tema: senza !important vincerebbero quelli.
    Una striscia in basso anche su mobile, dove di suo è un riquadro alto */
+
 .cc-window:is(.cc-banner, .cc-floating) {
     right: 0;
     bottom: 0;

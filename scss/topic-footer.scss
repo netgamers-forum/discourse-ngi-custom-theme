@@ -33,13 +33,27 @@
         color: var(--primary);
     }
 
+    /* L'avanzamento è un filo rosso sotto al numero, non un blocco pieno */
     #topic-progress .bg {
-        background: var(--highlight-bg);
+        top: auto;
+        height: 3px;
+        background: var(--highlight);
+        transition: width 0.2s ease-out;
     }
 
     #topic-progress .nums {
-        font-size: var(--font-0);
+        font-size: var(--font-down-1);
+        font-variant-numeric: tabular-nums;
     }
+
+    #topic-progress .nums > :not(:first-child) {
+        color: var(--primary-medium);
+    }
+}
+
+/* Con il box di risposta aperto resta in linea con i post */
+.composer-open:not(.composer-has-preview) .with-topic-progress {
+    right: var(--d-wrap-padding-x);
 }
 
 /* Pulsanti in fondo al topic */

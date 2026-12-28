@@ -1,44 +1,13 @@
 @use "lib/viewport";
 
-/* Variabili: misure, controlli, liste, font */
+/* Variabili: misure, testi, controlli, liste. I colori stanno in
+   palette.scss */
 
 /* Anche su body: Discourse ridichiara lì una parte delle variabili, e quelle
    più vicine all'elemento vincono */
+
 :root,
 body {
-    /* Superfici, dalla più scura alla più chiara */
-    --ngi-control: #2c3138;
-    --new-midgrey: #363c44;
-    --new-darkgrey: #3d444e;
-    --ngi-surface: #3f4754;
-    --new-lightgrey: #555d6a;
-    --ngi-surface-hover: color-mix(in srgb, var(--new-lightgrey) 94%, var(--primary));
-
-    /* Un solo colore per tutte le linee */
-    --ngi-line: rgba(0, 0, 0, 0.22);
-    --ngi-control-border: #1f242a;
-    --content-border-color: var(--ngi-line);
-    --table-border-color: var(--ngi-line);
-    --d-nav-border-color--active: var(--ngi-control-border);
-    --onebox-border-color: var(--ngi-line);
-    --onebox-shadow-color: transparent;
-    --topic-timeline-border-color: color-mix(in srgb, var(--primary) 20%, transparent);
-
-    /* I colori di base arrivano dallo schema impostato in admin e qui non si
-       toccano. Si correggono solo i toni intermedi che Discourse ricava da
-       quelli (troppo chiari o grigio neutro), sempre partendo dallo schema */
-    --danger-low: color-mix(in srgb, var(--danger) 28%, var(--secondary));
-    --danger-low-mid: var(--danger-low);
-    --primary-medium: color-mix(in srgb, var(--primary) 75%, var(--secondary));
-    --primary-very-low: var(--new-midgrey);
-    --primary-low: color-mix(in srgb, var(--new-lightgrey) 60%, var(--secondary));
-    --secondary-very-high: color-mix(in srgb, var(--new-lightgrey) 40%, var(--secondary));
-    --tertiary-very-low: var(--new-darkgrey);
-    --tertiary-low: var(--primary-low);
-    --d-hover: var(--new-lightgrey);
-    --d-selected: color-mix(in srgb, var(--highlight) 64%, transparent);
-    --highlight-bg: color-mix(in srgb, var(--highlight) 50%, transparent);
-
     /* Misure. Il margine interno è uno solo, così i contenuti di tutti i
        riquadri stanno sulla stessa verticale */
     --d-max-width: 1920px;
@@ -103,10 +72,53 @@ body {
     --token-radius-normal: 0;
     --token-radius-large: 0;
 
+    /* Testi: le misure storiche del forum in Verdana. Con la base a 0.9rem i post
+       sono a 14.4px, i listati a 12.5px, date e numeri a 10.9px.
+       Sono gli stessi rapporti di Discourse, che però li esprime in em: un
+       "piccolo" dentro un altro "piccolo" rimpiccioliva due volte. In rem
+       valgono uguale ovunque e seguono la dimensione scelta nelle preferenze */
+    --ngi-text-badge: 0.6599rem;
+    --ngi-text-small: 0.7579rem;
+    --ngi-text-list: 0.8706rem;
+    --ngi-text: 1rem;
+    --ngi-text-large: 1.1487rem;
+    --ngi-title-small: 1.3195rem;
+    --ngi-title: 1.5157rem;
+    --ngi-title-large: 1.7511rem;
+    --font-down-6: var(--ngi-text-small);
+    --font-down-5: var(--ngi-text-small);
+    --font-down-4: var(--ngi-text-small);
+    --font-down-3: var(--ngi-text-small);
+    --font-down-2: var(--ngi-text-small);
+    --font-down-1: var(--ngi-text-list);
+    --font-0: var(--ngi-text);
+    --font-up-1: var(--ngi-text-large);
+    --font-up-2: var(--ngi-title-small);
+    --font-up-3: var(--ngi-title);
+    --font-up-4: var(--ngi-title-large);
+    --font-up-5: var(--ngi-title-large);
+    --font-up-6: var(--ngi-title-large);
+    --font-down-2-rem: var(--font-down-2);
+    --font-down-1-rem: var(--font-down-1);
+    --font-0-rem: var(--font-0);
+    --font-up-1-rem: var(--font-up-1);
+    --font-up-2-rem: var(--font-up-2);
+    --font-up-3-rem: var(--font-up-3);
+
     /* Font */
     --font-family-classic: verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
     --font-family-alt: tahoma, verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
     --heading-font-family: var(--font-family-classic);
+
+    /* Spazio che la timeline occupa a destra dei post */
+    --ngi-timeline-column: 7rem;
+
+    /* Riga con nome e data in testa al post */
+    --ngi-post-head: calc(var(--ngi-gutter) + 1.4rem);
+
+    /* I tag stanno sempre accanto alla categoria: stessa misura */
+    --d-tag-font-size: var(--font-down-1);
+    --d-topic-list-header-text-color: var(--primary);
 
     /* Liste topic */
     --d-topic-list-title-font-size: var(--font-down-1-rem);
@@ -127,7 +139,7 @@ body {
     --d-sidebar-link-color: var(--primary);
     --d-sidebar-link-icon-color: var(--primary-medium);
     --d-sidebar-highlight-background: color-mix(in srgb, var(--primary) 7%, transparent);
-    --d-sidebar-active-background: rgba(0, 0, 0, 0.22);
+    --d-sidebar-active-background: rgb(0, 0, 0, 0.22);
     --d-sidebar-active-color: var(--primary);
     --topic-list-item-background-color: var(--new-lightgrey);
     --topic-list-item-background-color--visited: var(--new-lightgrey);
