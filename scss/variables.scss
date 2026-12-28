@@ -1,0 +1,164 @@
+@use "lib/viewport";
+
+/* Variabili: misure, controlli, liste, font */
+
+/* Anche su body: Discourse ridichiara lì una parte delle variabili, e quelle
+   più vicine all'elemento vincono */
+:root,
+body {
+    /* Superfici, dalla più scura alla più chiara */
+    --ngi-control: #2c3138;
+    --new-midgrey: #363c44;
+    --new-darkgrey: #3d444e;
+    --ngi-surface: #3f4754;
+    --new-lightgrey: #555d6a;
+    --ngi-surface-hover: color-mix(in srgb, var(--new-lightgrey) 94%, var(--primary));
+
+    /* Un solo colore per tutte le linee */
+    --ngi-line: rgba(0, 0, 0, 0.22);
+    --ngi-control-border: #1f242a;
+    --content-border-color: var(--ngi-line);
+    --table-border-color: var(--ngi-line);
+    --d-nav-border-color--active: var(--ngi-control-border);
+    --onebox-border-color: var(--ngi-line);
+    --onebox-shadow-color: transparent;
+    --topic-timeline-border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+
+    /* I colori di base arrivano dallo schema impostato in admin e qui non si
+       toccano. Si correggono solo i toni intermedi che Discourse ricava da
+       quelli (troppo chiari o grigio neutro), sempre partendo dallo schema */
+    --danger-low: color-mix(in srgb, var(--danger) 28%, var(--secondary));
+    --danger-low-mid: var(--danger-low);
+    --primary-medium: color-mix(in srgb, var(--primary) 75%, var(--secondary));
+    --primary-very-low: var(--new-midgrey);
+    --primary-low: color-mix(in srgb, var(--new-lightgrey) 60%, var(--secondary));
+    --secondary-very-high: color-mix(in srgb, var(--new-lightgrey) 40%, var(--secondary));
+    --tertiary-very-low: var(--new-darkgrey);
+    --tertiary-low: var(--primary-low);
+    --d-hover: var(--new-lightgrey);
+    --d-selected: color-mix(in srgb, var(--highlight) 64%, transparent);
+    --highlight-bg: color-mix(in srgb, var(--highlight) 50%, transparent);
+
+    /* Misure. Il margine interno è uno solo, così i contenuti di tutti i
+       riquadri stanno sulla stessa verticale */
+    --d-max-width: 1920px;
+    --ngi-gutter: 10px;
+    --topic-body-width-padding: var(--ngi-gutter);
+    --main-outlet-padding-top: var(--ngi-gutter);
+
+    /* Barre di pulsanti: stessa altezza e stessa distanza ovunque */
+    --ngi-bar-height: 32px;
+    --ngi-bar-gap: 6px;
+
+    /* Pulsanti */
+    --d-button-default-bg-color: var(--ngi-control);
+    --d-button-default-bg-color--hover: var(--highlight-high);
+    --d-button-default-text-color: var(--primary);
+    --d-button-default-text-color--hover: var(--primary);
+    --d-button-default-icon-color: var(--primary);
+    --d-button-default-icon-color--hover: var(--primary);
+    --d-button-default-border: 1px solid var(--ngi-control-border);
+    --d-button-default-border--hover: 1px solid var(--highlight-high);
+    --d-button-primary-bg-color: var(--highlight);
+    --d-button-primary-bg-color--hover: var(--highlight-high);
+    --d-button-primary-text-color: var(--primary);
+    --d-button-primary-text-color--hover: var(--primary);
+    --d-button-primary-icon-color: var(--primary);
+    --d-button-primary-icon-color--hover: var(--primary);
+    --d-button-primary-border: 1px solid var(--highlight);
+    --d-button-primary-border--hover: 1px solid var(--highlight-high);
+    --d-button-danger-text-color: var(--primary);
+    --d-button-danger-text-color--hover: var(--primary);
+    --d-button-danger-icon-color: var(--primary);
+    --d-button-danger-icon-color--hover: var(--primary);
+    --d-button-danger-border: 1px solid var(--danger);
+    --d-button-danger-border--hover: 1px solid var(--danger-hover);
+    --d-button-flat-text-color: var(--primary);
+    --d-button-flat-icon-color: var(--primary);
+    --d-button-flat-icon-color--hover: var(--primary);
+    --d-button-flat-bg-color--hover: var(--d-hover);
+
+    /* Schede */
+    --d-nav-bg-color--active: var(--highlight);
+    --d-nav-bg-color--hover: var(--d-hover);
+    --d-nav-color--active: var(--primary);
+    --d-nav-color--hover: var(--primary);
+
+    /* Citazioni e anteprime */
+    --d-post-aside-background: var(--new-midgrey);
+    --d-post-aside-border-left: 5px solid var(--highlight-bg);
+
+    /* Angoli vivi ovunque: fa parte del linguaggio pixel-art, non arrotondare */
+    --d-border-radius: 0;
+    --d-border-radius-large: 0;
+    --d-border-radius-fixed: 0;
+    --d-border-radius-pill: 0;
+    --d-button-border-radius: 0;
+    --d-input-border-radius: 0;
+    --d-nav-pill-border-radius: 0;
+    --d-post-control-border-radius: 0;
+    --d-post-accordion-radius: 0;
+    --category-badge-border-radius: 0;
+    --token-radius-small: 0;
+    --token-radius-normal: 0;
+    --token-radius-large: 0;
+
+    /* Font */
+    --font-family-classic: verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
+    --font-family-alt: tahoma, verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
+    --heading-font-family: var(--font-family-classic);
+
+    /* Liste topic */
+    --d-topic-list-title-font-size: var(--font-down-1-rem);
+    --d-topic-list-data-font-size: var(--font-down-1-rem);
+    --d-topic-list-data-padding-y: 5px;
+    --d-topic-list-data-padding-x: 5px;
+    --d-topic-list-data-padding-inline-start: var(--ngi-gutter);
+    --d-topic-list-data-padding-inline-end: var(--ngi-gutter);
+    --d-topic-list-header-data-padding-y: 7px;
+    --d-topic-list-header-data-padding-x: 5px;
+
+    /* Header e sidebar */
+    --d-header-icon-color: var(--primary);
+    --d-sidebar-border-color: transparent;
+    --d-sidebar-section-border-color: transparent;
+    --d-sidebar-row-horizontal-padding: var(--ngi-gutter);
+    --sidebar-section-wrapper-padding: var(--space-2) 0;
+    --d-sidebar-link-color: var(--primary);
+    --d-sidebar-link-icon-color: var(--primary-medium);
+    --d-sidebar-highlight-background: color-mix(in srgb, var(--primary) 7%, transparent);
+    --d-sidebar-active-background: rgba(0, 0, 0, 0.22);
+    --d-sidebar-active-color: var(--primary);
+    --topic-list-item-background-color: var(--new-lightgrey);
+    --topic-list-item-background-color--visited: var(--new-lightgrey);
+    --d-sidebar-background: var(--ngi-surface);
+    --d-sidebar-footer-fade: transparent;
+}
+
+@include viewport.from(sm) {
+    :root,
+    body {
+        /* I post occupano tutta la colonna: nessun limite calcolato sullo schermo */
+        --topic-body-width: 100%;
+        --ngi-user-column: 160px;
+        --ngi-user-avatar: 100px;
+        --topic-avatar-width: var(--ngi-user-column);
+    }
+
+    /* Discourse stringe questo spazio solo sulla griglia della pagina: qui vale
+       per tutti, così il box di risposta resta in linea con i post */
+    @media (width < 64rem) {
+        :root,
+        body {
+            --d-main-content-gap: var(--space-4);
+        }
+    }
+}
+
+@include viewport.until(sm) {
+    /* Tasti più alti, per il dito */
+    :root,
+    body {
+        --ngi-bar-height: 36px;
+    }
+}

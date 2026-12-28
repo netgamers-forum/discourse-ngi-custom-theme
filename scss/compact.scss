@@ -1,0 +1,49 @@
+@use "lib/viewport";
+
+/* Telefoni in orizzontale e tablet piccoli */
+
+@include viewport.from(sm) {
+    @media (max-width: 767px), (max-height: 500px) {
+        :root,
+        body {
+            --ngi-user-column: 92px;
+            --ngi-user-avatar: 72px;
+        }
+
+        .topic-post > article > .row > .topic-avatar .post-avatar .avatar:not(.avatar-flair) {
+            width: var(--ngi-user-avatar);
+            height: var(--ngi-user-avatar);
+        }
+
+        .topic-list .topic-list-item .posters.topic-list-data {
+            width: 34px;
+
+            a:not(.latest) {
+                display: none;
+            }
+        }
+
+        .lazy-video-wrapper {
+            width: 100%;
+        }
+    }
+
+    /* Poca altezza: si recupera spazio in verticale */
+    @media (max-height: 500px) {
+        .d-header {
+            height: 48px;
+        }
+
+        .d-header #site-logo {
+            padding-block: 0.6em;
+        }
+
+        .d-header .logo-small {
+            height: 2.6em !important;
+        }
+
+        #reply-control.open:not(.fullscreen) {
+            max-height: calc(100dvh - 48px);
+        }
+    }
+}

@@ -1,0 +1,164 @@
+@use "lib/viewport";
+
+/* Liste topic */
+
+.category-list th,
+.table-heading,
+.topic-list-header .topic-list-data {
+    font-size: var(--font-down-2);
+}
+
+.topic-list-body {
+    background-color: var(--new-lightgrey);
+    border-top: 0;
+}
+
+.topic-list-body .topic-list-item {
+    transition: background-color 0.12s;
+}
+
+/* Righe alternate, passando dalle variabili della lista */
+.topic-list-item:nth-child(even) {
+    --topic-list-item-background-color: color-mix(in srgb, var(--new-lightgrey) 77%, var(--ngi-surface));
+    --topic-list-item-background-color--visited: color-mix(in srgb, var(--new-lightgrey) 77%, var(--ngi-surface));
+}
+
+.topic-list-item.pinned,
+.topic-list-item.closed {
+    background-color: var(--new-darkgrey);
+}
+
+.topic-list-item.unseen-topic,
+.topic-list-item.unread-posts {
+    background-color: color-mix(in srgb, var(--new-lightgrey) 92%, var(--primary));
+    box-shadow: inset 3px 0 0 var(--highlight);
+}
+
+.topic-list-item.deleted,
+.-deleted {
+    background: var(--danger-low);
+    color: var(--primary);
+}
+
+.discourse-no-touch .topic-list-body .topic-list-item:hover {
+    background-color: var(--ngi-surface-hover);
+    box-shadow: inset 3px 0 0 var(--highlight);
+}
+
+.topic-list .topic-list-data {
+    font-size: var(--d-topic-list-data-font-size);
+    vertical-align: middle;
+}
+
+.latest-topic-list-item .main-link {
+    font-size: var(--d-topic-list-title-font-size);
+}
+
+.topic-list .link-bottom-line {
+    opacity: 0.8;
+}
+
+.topic-list .main-link a.title,
+.latest-topic-list-item .main-link a.title {
+    padding-block: 0;
+    color: var(--primary);
+    font-weight: normal;
+    text-underline-offset: 3px;
+}
+
+.topic-list .main-link a.title:hover {
+    text-decoration: underline;
+}
+
+.topic-list-item.unseen-topic .main-link a.title,
+.latest-topic-list-item.unseen-topic a.title,
+.category-topic-link.unseen-topic a.title {
+    font-weight: bold;
+}
+
+/* Numeri: stessa misura in tutte le colonne */
+.topic-list .topic-list-data.num * {
+    color: var(--primary) !important;
+    font-size: inherit;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+.topic-list .badge-notification:hover {
+    background: var(--danger) !important;
+    color: var(--primary) !important;
+}
+
+/* Dentro una categoria il suo nome è superfluo su ogni riga */
+.category .topic-list-body .badge-category:not(.--has-parent) {
+    display: none;
+}
+
+#list-area .show-more {
+    position: static;
+}
+
+#list-area .show-more .alert {
+    background-color: var(--highlight);
+}
+
+@include viewport.from(sm) {
+    /* Resta una cella di tabella, altrimenti le colonne si disallineano */
+    .topic-list .topic-list-item .posters.topic-list-data {
+        width: 70px;
+        text-align: right;
+        white-space: nowrap;
+
+        a {
+            display: inline-block;
+            float: none;
+            width: auto;
+            margin: 0 0 0 4px;
+            vertical-align: middle;
+        }
+
+        a:not(:first-child, :last-child) {
+            display: none;
+        }
+
+        img.avatar {
+            width: 25px;
+            height: 25px;
+        }
+    }
+
+    .topic-list .last-post {
+        width: 250px;
+    }
+
+    .topic-list .last-post .poster-info {
+        margin-top: 5px;
+        font-size: var(--font-down-1);
+    }
+
+    .topic-list .link-bottom-line .topic-creator {
+        font-size: var(--font-down-1);
+        font-weight: normal;
+    }
+
+    #whos-online {
+        padding-inline: 10px;
+    }
+}
+
+@include viewport.until(sm) {
+    .list-controls .nav-pills .list-control-toggle-link-trigger {
+        padding: 0.5em;
+        border: 1px solid var(--ngi-control-border);
+        background: var(--ngi-control);
+        font-size: var(--font-down-2);
+    }
+
+    .topic-list .topic-list-data {
+        padding: var(--d-topic-list-data-padding-y) var(--ngi-gutter);
+    }
+
+    .topic-list .topic-list-data.num.activity a span.relative-date {
+        color: var(--primary-medium) !important;
+    }
+}

@@ -1,0 +1,49 @@
+@use "lib/viewport";
+
+/* Schede utente */
+
+@include viewport.from(sm) {
+    #user-card .metadata h3 {
+        padding-right: 10px;
+    }
+
+    /* Fix for discourse-flair-silenced */
+    .avatar-flair-silenced {
+        position: absolute;
+        border-radius: 100%;
+        background: var(--danger);
+        color: var(--primary);
+        text-align: center;
+
+        .topic-avatar & {
+            top: 35px;
+            right: 40px;
+            bottom: unset;
+            width: 24px;
+            height: 24px;
+            font-size: var(--font-up-1);
+        }
+
+        .user-card-avatar & {
+            top: -15px;
+            right: -5px;
+            bottom: unset;
+            width: 40px;
+            height: 40px;
+            font-size: var(--font-up-4);
+        }
+
+        .user-main .user-profile-avatar & {
+            top: -10px;
+            right: 15px;
+            bottom: unset;
+            width: 40px;
+            height: 40px;
+            font-size: var(--font-up-5);
+        }
+
+        .user-main .collapsed-info .user-profile-avatar & {
+            display: none;
+        }
+    }
+}

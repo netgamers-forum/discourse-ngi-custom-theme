@@ -1,0 +1,116 @@
+@use "lib/viewport";
+
+/* Indice e categorie */
+
+/* Indice categorie */
+.category-list tbody tr {
+    background-color: var(--new-lightgrey);
+}
+
+.category-list.with-topics .category {
+    border-left: 3px solid var(--highlight);
+}
+
+/* Più aria che nelle liste topic: ogni riga ha titolo, testo e sottocategorie */
+.category-list {
+    --d-topic-list-data-padding-y: 12px;
+}
+
+/* Nome, descrizione e sottocategorie in ordine di importanza */
+.category-list-item h3,
+.category-list tbody .category h3 {
+    font-size: var(--font-0);
+}
+
+.subcategory-list-item h3,
+.category-list tbody .category h4,
+.category-list.subcategories-with-subcategories tbody .category h3,
+.categories-list .category .category-description {
+    font-size: var(--font-down-1);
+}
+
+.category-list .category .badge-notification,
+.category-list .topics .badge-notification {
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+}
+
+.categories-list .category .category-description,
+.category-list .topics {
+    color: var(--primary);
+}
+
+.category-list .category-text-title {
+    text-decoration: underline;
+}
+
+.category-list .featured-topic {
+    margin-top: 3px;
+}
+
+.category-list .featured-topic .topic-post-badges .badge.unread-posts,
+.category-list .featured-topic .title {
+    font-size: var(--font-down-2);
+}
+
+.category-list.subcategories-with-subcategories :is(tbody, tr, td) {
+    border: none !important;
+}
+
+.category-list.subcategories-with-subcategories tbody tr {
+    background-color: var(--ngi-surface);
+}
+
+@include viewport.until(sm) {
+    .categories-list .category-list tbody .category {
+        width: auto;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+        border-left: 3px solid var(--highlight);
+        background-color: var(--new-lightgrey);
+    }
+
+    .category-list-item.category {
+        margin: 0 0 10px;
+        padding-top: 0;
+        border-block: 0;
+        background-color: var(--new-lightgrey);
+    }
+
+    /* Niente righe fra una sottocategoria e l'altra */
+    .category-list-item tr {
+        --content-border-color: transparent;
+        --table-border-color: transparent;
+    }
+
+    .category-list-item h3,
+    .subcategory-list-item h3 {
+        font-size: var(--font-0-rem);
+    }
+
+    .categories-list .category-list td {
+        color: var(--primary-medium);
+    }
+
+    .category-list-item.category tr:first-of-type {
+        display: block;
+        padding-bottom: 4px;
+    }
+
+    .category-list .category-name {
+        font-weight: bold;
+    }
+
+    .category-list-item .subcategories-list {
+        font-size: var(--font-down-2);
+    }
+
+    .category-list.with-topics .category-list-item .category-description {
+        display: block;
+    }
+
+    tr.category-topic-link {
+        display: none;
+    }
+}

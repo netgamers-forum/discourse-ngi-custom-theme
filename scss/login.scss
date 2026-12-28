@@ -1,0 +1,175 @@
+/* Accesso e iscrizione */
+
+/* L'header resta quello del forum */
+body.login-page .d-header,
+body.signup-page .d-header {
+    background-color: var(--header_background);
+}
+
+.login-fullpage,
+.signup-fullpage {
+    box-sizing: border-box;
+    padding: 20px var(--ngi-gutter);
+}
+
+/* Un riquadro solo, con la stessa barra scura in testa delle liste */
+.login-fullpage .login-body,
+.signup-fullpage .signup-body {
+    --ngi-card-gutter: 20px;
+    --content-border-color: var(--ngi-line);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    max-width: 440px;
+    padding: 0 0 var(--ngi-card-gutter);
+    border-top: 3px solid var(--highlight);
+    background: var(--ngi-surface);
+
+    .login-left-side {
+        max-width: none;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .login-welcome-header {
+        padding: 12px var(--ngi-card-gutter);
+        background: var(--ngi-control);
+    }
+
+    .login-title {
+        margin: 0;
+        font-size: var(--font-up-2);
+    }
+
+    /* Distanze regolari: 4px fra etichetta e campo, 15px fra i campi */
+    #login-form .input-group {
+        gap: 4px;
+        margin-bottom: 15px;
+    }
+
+    #login-form .input-group :is(input, label),
+    .login-page-cta .login-page-cta__buttons > *,
+    .signup-page-cta .signup-page-cta__buttons > * {
+        margin: 0;
+    }
+
+    .login-page-cta__buttons,
+    .signup-page-cta__buttons {
+        display: flex;
+        flex-flow: column;
+        gap: var(--ngi-gutter);
+    }
+
+    .login-page-cta__buttons > ::before,
+    .signup-page-cta__buttons > ::before {
+        display: none;
+    }
+
+    #login-form {
+        margin: 0;
+        padding: var(--ngi-card-gutter) var(--ngi-card-gutter) 0;
+    }
+
+    .login-page-cta,
+    .signup-page-cta {
+        padding: 0 var(--ngi-card-gutter);
+    }
+
+    /* Accessi alternativi: sotto al modulo, a tutta larghezza */
+    .login-right-side {
+        padding: 0;
+    }
+
+    .login-right-side::before {
+        display: none;
+    }
+
+    #login-buttons {
+        height: auto;
+        margin: 0;
+        padding: var(--ngi-card-gutter) var(--ngi-card-gutter) 0;
+    }
+
+    .btn-large,
+    .btn-social {
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        height: 38px;
+        padding-block: 0;
+        font-size: var(--font-0);
+    }
+
+    .btn-social {
+        border: var(--d-button-default-border);
+        background: var(--d-button-default-bg-color);
+        color: var(--d-button-default-text-color);
+    }
+
+    .btn-social .d-icon {
+        color: var(--d-button-default-icon-color);
+    }
+
+    /* Accanto all'etichetta: nascosto non lascia un buco sotto al campo */
+    #email-login-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .toggle-password-mask {
+        top: auto;
+        bottom: auto;
+        margin-top: 2em;
+    }
+}
+
+/* Etichette sempre leggibili sopra al campo, invece che dentro */
+.input-group,
+.input-group .user-field .controls {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label.alt-placeholder {
+    position: static !important;
+    order: -1;
+    margin-bottom: 4px;
+    padding: 0 !important;
+    background: none !important;
+    color: var(--primary);
+    font-size: var(--font-down-1) !important;
+    font-weight: bold;
+}
+
+/* Passi dell'iscrizione */
+.signup-progress-bar {
+    --success: var(--highlight);
+    --success-low: transparent;
+}
+
+.signup-progress-bar__circle {
+    border-radius: 0;
+}
+
+.signup-body .signup-progress-bar {
+    margin: 0;
+    padding: 12px 20px 0;
+    background: var(--ngi-control);
+}
+
+.login-welcome-header .waving-hand {
+    opacity: 0;
+}
+
+.login-welcome-header .login-title::after {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin: 0 0 2px 20px;
+    background-image: url("/plugins/discourse-ngi-emojis/images/asd2.gif");
+    background-size: cover;
+    image-rendering: pixelated;
+    transform: scale(2);
+}

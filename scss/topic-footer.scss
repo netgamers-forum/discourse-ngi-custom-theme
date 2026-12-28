@@ -1,0 +1,87 @@
+@use "lib/viewport";
+
+/* Contatore dei post e pulsanti in fondo al topic */
+
+/* Contatore dei post: frecce, menu e numero alti uguali */
+#topic-progress-wrapper {
+    align-items: stretch;
+    gap: var(--ngi-bar-gap);
+
+    > span,
+    .mobile-jump-buttons,
+    .topic-admin-menu-button-container {
+        display: flex;
+        align-items: stretch;
+        gap: var(--ngi-bar-gap);
+        height: auto;
+    }
+
+    .btn {
+        height: var(--ngi-bar-height);
+        min-width: var(--ngi-bar-height);
+        margin: 0;
+        background: var(--d-button-default-bg-color);
+        border: var(--d-button-default-border);
+    }
+
+    #topic-progress {
+        box-sizing: border-box;
+        height: var(--ngi-bar-height);
+        padding: 0 1em;
+        background: var(--ngi-control);
+        border-color: var(--ngi-control-border);
+        color: var(--primary);
+    }
+
+    #topic-progress .bg {
+        background: var(--highlight-bg);
+    }
+
+    #topic-progress .nums {
+        font-size: var(--font-0);
+    }
+}
+
+/* Pulsanti in fondo al topic */
+#topic-footer-buttons {
+    max-width: none;
+
+    .topic-footer-main-buttons,
+    .topic-footer-main-buttons__actions {
+        gap: var(--ngi-bar-gap);
+    }
+
+    .btn,
+    .select-kit-header {
+        box-sizing: border-box;
+        height: var(--ngi-bar-height);
+        margin: 0;
+    }
+}
+
+@include viewport.until(sm) {
+    /* I pulsanti si dividono la riga in parti uguali, senza buchi */
+    #topic-footer-buttons {
+        /* la misura che Discourse usa per questi pulsanti */
+        --font-up-1-rem: var(--font-down-1-rem);
+
+        .topic-footer-main-buttons,
+        .topic-footer-main-buttons__actions {
+            flex-wrap: wrap;
+            row-gap: var(--ngi-gutter);
+        }
+
+        .topic-footer-main-buttons__actions {
+            flex: 1 1 auto;
+        }
+
+        .topic-notifications-button .reason {
+            display: contents;
+        }
+
+        .topic-footer-main-buttons .btn {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+    }
+}

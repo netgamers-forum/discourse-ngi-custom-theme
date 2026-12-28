@@ -1,0 +1,117 @@
+@use "lib/viewport";
+
+/* Pulsanti, menu a tendina e schede */
+
+/* Mai pulsanti stondati, nemmeno dove Discourse ha raggi fissi */
+.btn,
+button,
+input:not([type="radio"]),
+textarea,
+.select-kit-header,
+.select-kit-body,
+.chat-message-reaction,
+.discourse-reactions-picker,
+.fk-d-menu__inner-content {
+    border-radius: 0 !important;
+}
+
+.select-kit .select-kit-header,
+.select-kit.combo-box .select-kit-header,
+.select-kit.combo-box.category-drop .category-drop-header,
+.select-kit.combo-box.tag-drop .tag-drop-header,
+nav.post-controls .actions button {
+    border: 1px solid var(--ngi-control-border);
+    transition: background-color 0.12s, border-color 0.12s;
+}
+
+.btn,
+.select-kit .select-kit-header,
+.select-kit .select-kit-header .selected-name,
+.nav-pills > li > a,
+.nav-pills > li button,
+.nav-stacked a,
+nav.post-controls .actions button,
+.badge-category__wrapper .badge-category {
+    color: var(--primary) !important;
+    font-weight: bold;
+}
+
+.select-kit.combo-box .select-kit-header {
+    background-color: var(--ngi-control);
+}
+
+/* Barra dei filtri: stesso bordo per tutti, anche col filtro attivo o aperto */
+.category-breadcrumb .select-kit.combo-box .select-kit-header,
+.category-breadcrumb .select-kit.combo-box.has-selection .select-kit-header,
+.category-breadcrumb .select-kit.combo-box.is-expanded .select-kit-header {
+    border-color: var(--ngi-control-border) !important;
+    box-shadow: none;
+    outline-offset: 0;
+}
+
+.category-breadcrumb .select-kit-header .d-icon {
+    color: var(--primary-medium);
+}
+
+.discourse-no-touch .select-kit.combo-box .select-kit-header:hover {
+    background-color: var(--highlight-high);
+    border-color: var(--highlight-high);
+}
+
+.btn-flat {
+    line-height: var(--line-height-small);
+}
+
+.btn:focus-visible,
+.nav-pills a:focus-visible,
+.select-kit .select-kit-header:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* Menu a tendina */
+.select-kit .select-kit-row {
+    color: var(--primary);
+}
+
+.select-kit .select-kit-row.is-selected,
+.select-kit .select-kit-row.is-highlighted,
+.select-kit .select-kit-collection:hover .select-kit-row.is-highlighted:hover,
+.autocomplete ul li a.selected,
+.discourse-no-touch .autocomplete ul li a:hover,
+.popup-menu .btn:hover {
+    background: var(--danger);
+}
+
+.popup-menu .btn:focus {
+    background: var(--danger-hover);
+}
+
+/* Navigazione a schede */
+.nav-pills {
+    gap: 2px;
+}
+
+.nav-pills > li {
+    margin: 0;
+}
+
+.nav-pills > li > a,
+.nav-pills > li button {
+    border: 0;
+}
+
+.nav-pills > li a.active::after,
+.nav-pills > li button.active::after {
+    display: none;
+}
+
+.nav-stacked a.active {
+    background: var(--new-midgrey);
+}
+
+@include viewport.from(sm) {
+    .select-kit .select-kit-header:not(.btn) {
+        padding-left: 1em;
+    }
+}

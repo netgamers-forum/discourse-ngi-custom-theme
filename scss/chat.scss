@@ -1,0 +1,13 @@
+/* Chat */
+
+.no-touch :is(.chat-message-container, .chat-transcript):is(:hover, .-active) {
+    background: var(--primary-low);
+}
+
+.chat-message .chat-message-reaction {
+    background: var(--secondary-very-high) !important;
+}
+
+.chat-composer-dropdown__trigger-btn {
+    border: none;
+}

@@ -1,0 +1,29 @@
+/* Messaggi privati */
+
+/* Messaggi privati */
+.archetype-private_message {
+    .regular.contents,
+    .current-user-post .regular.contents {
+        background: inherit;
+        border: none;
+    }
+
+    .topic-map {
+        padding-block: 0;
+    }
+
+    .topic-map :is(.participants, section) {
+        margin-bottom: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .moderator .regular.contents {
+        background: var(--danger-low);
+        border-color: transparent;
+    }
+
+    .moderator .post-menu-area {
+        padding-bottom: 0.5em;
+    }
+}

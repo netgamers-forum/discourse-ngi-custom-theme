@@ -1,0 +1,65 @@
+@use "lib/viewport";
+
+/* Editor */
+
+.open .grippie {
+    background: var(--danger);
+}
+
+.d-editor-textarea-wrapper {
+    border-color: var(--ngi-control-border);
+}
+
+.d-editor-textarea-wrapper.in-focus {
+    border-color: var(--ngi-control-border);
+    outline: none;
+}
+
+.d-editor-button-bar .btn {
+    border-color: transparent;
+}
+
+#reply-control .composer-action-title .btn,
+#reply-control .reply-details .btn {
+    text-transform: none;
+}
+
+/* Sotto i 16px Safari su iOS zooma la pagina quando si tocca il campo.
+   Vale anche dove arriva il CSS desktop: tablet e telefoni in orizzontale */
+.ios-device :is(textarea, .ProseMirror, input[type="text"], input[type="search"]) {
+    font-size: 16px !important;
+}
+
+@include viewport.from(sm) {
+    .d-editor-input,
+    .d-editor-preview {
+        font-size: var(--font-down-1);
+    }
+
+    .gif-modal .gif-content {
+        min-width: min(570px, 90vw);
+    }
+
+    /* Il box di risposta segue la stessa griglia dei post, a ogni larghezza */
+    #reply-control:not(.fullscreen) {
+        --ngi-page: min(100vw, var(--d-max-width));
+        --ngi-side: calc((100vw - var(--ngi-page)) / 2 + 0.67em);
+        right: max(var(--ngi-side), env(safe-area-inset-right)) !important;
+        left: max(var(--ngi-side), env(safe-area-inset-left)) !important;
+        width: auto !important;
+        max-width: none !important;
+        margin-inline: 0 !important;
+    }
+
+    .has-sidebar-page #reply-control:not(.fullscreen) {
+        --ngi-page: min(100vw, var(--d-max-width) + var(--d-sidebar-width));
+        left: calc(max(var(--ngi-side), env(safe-area-inset-left)) + var(--d-sidebar-width) + var(--d-main-content-gap)) !important;
+    }
+
+    /* Da qui in su a destra dei post c'è la timeline */
+    @media (min-width: 925px) {
+        #reply-control:not(.fullscreen) {
+            right: calc(max(var(--ngi-side), env(safe-area-inset-right)) + 7em) !important;
+        }
+    }
+}

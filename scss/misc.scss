@@ -1,0 +1,18 @@
+@use "lib/viewport";
+
+/* Finestre e varie */
+
+@include viewport.until(sm) {
+    .modal-inner-container {
+        --modal-max-width: 90vw;
+    }
+
+    .gif-modal .gif-content {
+        max-width: none;
+    }
+
+    .ios-device .btn,
+    .ios-device .select-kit .select-kit-header {
+        font-size: var(--font-down-2);
+    }
+}

@@ -1,0 +1,53 @@
+/* Link, avatar ed emoji */
+
+a:visited {
+    color: var(--primary-medium);
+}
+
+a:hover,
+a:active {
+    color: #ff0 !important;
+}
+
+.topic-body .cooked a:not(.mention, .mention-group, .hashtag-cooked, .lightbox) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+del,
+.diff-del {
+    background: var(--danger-low) !important;
+    color: var(--primary) !important;
+}
+
+img.avatar {
+    border-radius: 0;
+}
+
+/* Utenti bannati - nomi rossi */
+.user-suspended .names span,
+.user-suspended .names span a {
+    color: var(--highlight) !important;
+}
+
+.user-suspended .main-avatar {
+    filter: grayscale(1) brightness(0.2) contrast(0.5);
+}
+
+/* Emoji: rispetta le proporzioni di quelle NGI ed evita gli scatti in lettura */
+img.emoji,
+img.emoji.only-emoji,
+.chat-message img.emoji,
+.chat-message img.emoji.only-emoji {
+    width: auto !important;
+    height: auto !important;
+    max-height: 24px;
+}
+
+.emoji-picker img.emoji {
+    vertical-align: bottom;
+}
+
+div.topic-post img.emoji[src*="discourse-ngi-emojis"] {
+    aspect-ratio: initial !important;
+}
