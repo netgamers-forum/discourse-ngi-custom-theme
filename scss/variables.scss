@@ -1,0 +1,176 @@
+@use "lib/viewport";
+
+/* Variabili: misure, testi, controlli, liste. I colori stanno in
+   palette.scss */
+
+/* Anche su body: Discourse ridichiara lì una parte delle variabili, e quelle
+   più vicine all'elemento vincono */
+
+:root,
+body {
+    /* Misure. Il margine interno è uno solo, così i contenuti di tutti i
+       riquadri stanno sulla stessa verticale */
+    --d-max-width: 1920px;
+    --ngi-gutter: 10px;
+    --topic-body-width-padding: var(--ngi-gutter);
+    --main-outlet-padding-top: var(--ngi-gutter);
+
+    /* Barre di pulsanti: stessa altezza e stessa distanza ovunque */
+    --ngi-bar-height: 32px;
+    --ngi-bar-gap: 6px;
+
+    /* Pulsanti */
+    --d-button-default-bg-color: var(--ngi-control);
+    --d-button-default-bg-color--hover: var(--highlight-high);
+    --d-button-default-text-color: var(--primary);
+    --d-button-default-text-color--hover: var(--primary);
+    --d-button-default-icon-color: var(--primary);
+    --d-button-default-icon-color--hover: var(--primary);
+    --d-button-default-border: 1px solid var(--ngi-control-border);
+    --d-button-default-border--hover: 1px solid var(--highlight-high);
+    --d-button-primary-bg-color: var(--highlight);
+    --d-button-primary-bg-color--hover: var(--highlight-high);
+    --d-button-primary-text-color: var(--primary);
+    --d-button-primary-text-color--hover: var(--primary);
+    --d-button-primary-icon-color: var(--primary);
+    --d-button-primary-icon-color--hover: var(--primary);
+    --d-button-primary-border: 1px solid var(--highlight);
+    --d-button-primary-border--hover: 1px solid var(--highlight-high);
+    --d-button-danger-text-color: var(--primary);
+    --d-button-danger-text-color--hover: var(--primary);
+    --d-button-danger-icon-color: var(--primary);
+    --d-button-danger-icon-color--hover: var(--primary);
+    --d-button-danger-border: 1px solid var(--danger);
+    --d-button-danger-border--hover: 1px solid var(--danger-hover);
+    --d-button-flat-text-color: var(--primary);
+    --d-button-flat-icon-color: var(--primary);
+    --d-button-flat-icon-color--hover: var(--primary);
+    --d-button-flat-bg-color--hover: var(--d-hover);
+
+    /* Schede */
+    --d-nav-bg-color--active: var(--highlight);
+    --d-nav-bg-color--hover: var(--d-hover);
+    --d-nav-color--active: var(--primary);
+    --d-nav-color--hover: var(--primary);
+
+    /* Citazioni e anteprime */
+    --d-post-aside-background: var(--new-midgrey);
+    --d-post-aside-border-left: 5px solid var(--highlight-bg);
+
+    /* Angoli vivi ovunque: fa parte del linguaggio pixel-art, non arrotondare */
+    --d-border-radius: 0;
+    --d-border-radius-large: 0;
+    --d-border-radius-fixed: 0;
+    --d-border-radius-pill: 0;
+    --d-button-border-radius: 0;
+    --d-input-border-radius: 0;
+    --d-nav-pill-border-radius: 0;
+    --d-post-control-border-radius: 0;
+    --d-post-accordion-radius: 0;
+    --category-badge-border-radius: 0;
+    --token-radius-small: 0;
+    --token-radius-normal: 0;
+    --token-radius-large: 0;
+
+    /* Testi: le misure storiche del forum in Verdana. Con la base a 0.9rem i post
+       sono a 14.4px, i listati a 12.5px, date e numeri a 10.9px.
+       Sono gli stessi rapporti di Discourse, che però li esprime in em: un
+       "piccolo" dentro un altro "piccolo" rimpiccioliva due volte. In rem
+       valgono uguale ovunque e seguono la dimensione scelta nelle preferenze */
+    --ngi-text-badge: 0.6599rem;
+    --ngi-text-small: 0.7579rem;
+    --ngi-text-list: 0.8706rem;
+    --ngi-text: 1rem;
+    --ngi-text-large: 1.1487rem;
+    --ngi-title-small: 1.3195rem;
+    --ngi-title: 1.5157rem;
+    --ngi-title-large: 1.7511rem;
+    --font-down-6: var(--ngi-text-small);
+    --font-down-5: var(--ngi-text-small);
+    --font-down-4: var(--ngi-text-small);
+    --font-down-3: var(--ngi-text-small);
+    --font-down-2: var(--ngi-text-small);
+    --font-down-1: var(--ngi-text-list);
+    --font-0: var(--ngi-text);
+    --font-up-1: var(--ngi-text-large);
+    --font-up-2: var(--ngi-title-small);
+    --font-up-3: var(--ngi-title);
+    --font-up-4: var(--ngi-title-large);
+    --font-up-5: var(--ngi-title-large);
+    --font-up-6: var(--ngi-title-large);
+    --font-down-2-rem: var(--font-down-2);
+    --font-down-1-rem: var(--font-down-1);
+    --font-0-rem: var(--font-0);
+    --font-up-1-rem: var(--font-up-1);
+    --font-up-2-rem: var(--font-up-2);
+    --font-up-3-rem: var(--font-up-3);
+
+    /* Font */
+    --font-family-classic: verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
+    --font-family-alt: tahoma, verdana, geneva, lucida, "lucida grande", arial, helvetica, sans-serif;
+    --heading-font-family: var(--font-family-classic);
+
+    /* Spazio che la timeline occupa a destra dei post */
+    --ngi-timeline-column: 7rem;
+
+    /* Riga con nome e data in testa al post */
+    --ngi-post-head: calc(var(--ngi-gutter) + 1.4rem);
+
+    /* I tag stanno sempre accanto alla categoria: stessa misura */
+    --d-tag-font-size: var(--font-down-1);
+    --d-topic-list-header-text-color: var(--primary);
+
+    /* Liste topic */
+    --d-topic-list-title-font-size: var(--font-down-1-rem);
+    --d-topic-list-data-font-size: var(--font-down-1-rem);
+    --d-topic-list-data-padding-y: 5px;
+    --d-topic-list-data-padding-x: 5px;
+    --d-topic-list-data-padding-inline-start: var(--ngi-gutter);
+    --d-topic-list-data-padding-inline-end: var(--ngi-gutter);
+    --d-topic-list-header-data-padding-y: 7px;
+    --d-topic-list-header-data-padding-x: 5px;
+
+    /* Header e sidebar */
+    --d-header-icon-color: var(--primary);
+    --d-sidebar-border-color: transparent;
+    --d-sidebar-section-border-color: transparent;
+    --d-sidebar-row-horizontal-padding: var(--ngi-gutter);
+    --sidebar-section-wrapper-padding: var(--space-2) 0;
+    --d-sidebar-link-color: var(--primary);
+    --d-sidebar-link-icon-color: var(--primary-medium);
+    --d-sidebar-highlight-background: color-mix(in srgb, var(--primary) 7%, transparent);
+    --d-sidebar-active-background: rgb(0, 0, 0, 0.22);
+    --d-sidebar-active-color: var(--primary);
+    --topic-list-item-background-color: var(--new-lightgrey);
+    --topic-list-item-background-color--visited: var(--new-lightgrey);
+    --d-sidebar-background: var(--ngi-surface);
+    --d-sidebar-footer-fade: transparent;
+}
+
+@include viewport.from(sm) {
+    :root,
+    body {
+        /* I post occupano tutta la colonna: nessun limite calcolato sullo schermo */
+        --topic-body-width: 100%;
+        --ngi-user-column: 160px;
+        --ngi-user-avatar: 100px;
+        --topic-avatar-width: var(--ngi-user-column);
+    }
+
+    /* Discourse stringe questo spazio solo sulla griglia della pagina: qui vale
+       per tutti, così il box di risposta resta in linea con i post */
+    @media (width < 64rem) {
+        :root,
+        body {
+            --d-main-content-gap: var(--space-4);
+        }
+    }
+}
+
+@include viewport.until(sm) {
+    /* Tasti più alti, per il dito */
+    :root,
+    body {
+        --ngi-bar-height: 36px;
+    }
+}

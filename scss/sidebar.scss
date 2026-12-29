@@ -1,0 +1,35 @@
+/* Sidebar */
+
+/* Attaccata al bordo della pagina, con le righe a tutta larghezza */
+.sidebar-wrapper {
+    margin-left: calc(-1 * var(--d-header-padding-x));
+    background-color: var(--d-sidebar-background);
+}
+
+.sidebar-section-header.btn,
+.sidebar-more-section-links-details-summary {
+    border: 0;
+}
+
+.sidebar-section-link {
+    font-size: var(--font-down-1-rem);
+}
+
+.sidebar-section-link.active,
+.sidebar-section-link:hover {
+    box-shadow: inset 3px 0 0 var(--highlight);
+}
+
+.sidebar-section-link-wrapper .sidebar-section-link .sidebar-section-link-suffix.icon.unread svg {
+    color: var(--highlight-high);
+}
+
+.sidebar-footer-wrapper,
+.sidebar-footer-wrapper .sidebar-footer-container {
+    border-top: 0;
+    background: transparent;
+}
+
+.sidebar-footer-wrapper .sidebar-footer-container::before {
+    display: none;
+}

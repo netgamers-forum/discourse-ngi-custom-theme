@@ -1,0 +1,88 @@
+@use "lib/viewport";
+
+/* Finestre e varie */
+
+@include viewport.until(sm) {
+    .gif-modal .gif-content {
+        max-width: none;
+    }
+
+    .ios-device .btn,
+    .ios-device .select-kit .select-kit-header {
+        font-size: var(--font-down-2);
+    }
+}
+
+/* Elementi che Discourse sposta di qualche pixel dalla griglia */
+.user-preferences .avatar {
+    margin-left: 0;
+}
+
+.post-list .post-list-item,
+.user-stream .user-stream-item {
+    padding-inline: var(--ngi-gutter);
+}
+
+.bulk-create-tags-form :is(textarea, .btn) {
+    margin-block: 0;
+}
+
+/* Il primo e l'ultimo elemento di una finestra non raddoppiano il margine */
+.d-modal__body > :first-child {
+    margin-top: 0;
+}
+
+.d-modal__body > :last-child {
+    margin-bottom: 0;
+}
+
+/* Righe con titolo o campi e pulsanti: tutto centrato e senza margini extra */
+.tags-controls h2 {
+    align-self: center;
+}
+
+.inline-form {
+    gap: var(--ngi-bar-gap);
+}
+
+.inline-form > *,
+.directory-controls .btn {
+    margin: 0 !important;
+}
+
+.directory-controls .total-rows:not(:has(*)) {
+    display: none;
+}
+
+.groups-header {
+    align-items: flex-start;
+}
+
+/* Ricerca: stessa verticale del resto della pagina */
+.fps-result .author {
+    padding: 0;
+}
+
+.search-info {
+    align-items: center;
+}
+
+.search-container .search-info button.btn,
+.search-info .sort-by > label {
+    margin-bottom: 0;
+}
+
+@media (width < 64rem) {
+    .search-container :is(.search-header, .search-info, .search-results) {
+        padding-inline: 0 !important;
+    }
+}
+
+.about__right-side > p + h2 {
+    margin-top: 2em;
+}
+
+/* Quando la barra va a capo i pulsanti restano a destra */
+.list-controls .navigation-controls {
+    margin-left: auto;
+}

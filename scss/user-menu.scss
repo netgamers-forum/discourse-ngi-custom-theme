@@ -1,0 +1,92 @@
+@use "lib/viewport";
+
+/* Menu utente, notifiche e avvisi */
+.user-menu.revamped {
+    .menu-tabs-container {
+        padding-top: 0;
+        border-left: 0;
+    }
+
+    .bottom-tabs {
+        border-top: 0;
+    }
+
+    .tabs-list .btn {
+        border: 0;
+        font-size: var(--font-0);
+    }
+
+    .tabs-list .btn .d-icon {
+        color: var(--highlight);
+    }
+
+    .tabs-list .btn:hover {
+        background-color: var(--primary-50);
+    }
+
+    .tabs-list .btn.active {
+        background-color: var(--header_background);
+    }
+
+    .tabs-list .btn.active .d-icon {
+        background: transparent;
+        color: var(--primary);
+    }
+
+    #quick-access-profile .profile-tab-btn {
+        border: 0;
+    }
+
+    .quick-access-panel li:focus-within,
+    .quick-access-panel li:hover {
+        background-color: var(--header_background);
+    }
+}
+
+:is(.user-menu .quick-access-panel, .user-notifications-list) {
+    li a,
+    li .profile-tab-btn {
+        font-family: var(--font-family-alt);
+        font-size: var(--font-down-1);
+        font-weight: bold;
+    }
+
+    .d-icon {
+        color: var(--highlight-high) !important;
+    }
+
+    li a .item-description {
+        color: var(--primary-600);
+    }
+}
+
+.alert.alert-error {
+    background: var(--danger-low);
+    box-shadow: inset 3px 0 0 var(--highlight);
+}
+
+#whos-online {
+    font-size: var(--font-down-1);
+    font-weight: bold;
+
+    span {
+        margin-right: 10px;
+    }
+
+    a img {
+        border-radius: 100px;
+    }
+}
+
+/* Plugin user network vis */
+.user-network-vis svg g text {
+    fill: var(--primary);
+    text-shadow: 1px 1px darkred;
+}
+
+@include viewport.from(sm) {
+    .user-menu.revamped .tabs-list .badge-notification {
+        top: 2px;
+        right: 2px;
+    }
+}

@@ -1,0 +1,100 @@
+/* Tipografia */
+html {
+    /* Le pagine d'errore non hanno uno sfondo loro */
+    background-color: var(--secondary);
+    font-family: var(--font-family-classic);
+    font-size: 0.9rem;
+}
+
+body {
+    font-size: var(--font-0);
+}
+
+/* Titoli senza una misura loro: altrimenti valgono quelle in em del browser */
+h1 {
+    font-size: var(--font-up-4);
+}
+
+h2 {
+    font-size: var(--font-up-2);
+}
+
+h3 {
+    font-size: var(--font-up-1);
+}
+
+.cooked code,
+.cooked pre code,
+.d-editor-preview code,
+#revision code {
+    font-size: var(--font-down-1);
+}
+
+a.mention,
+a.mention-group,
+.mention {
+    font-size: inherit;
+}
+
+.btn,
+.select-kit .select-kit-header,
+.select-kit.combo-box.category-drop .category-drop-header,
+.select-kit.combo-box.tag-drop .tag-drop-header,
+.nav-pills > li > a,
+.nav-pills > li button,
+nav.post-controls .actions button,
+.nav-stacked a {
+    font-family: var(--font-family-alt);
+    font-size: var(--font-down-2);
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.alert.alert-info,
+#whos-online span,
+.category-list td.topics,
+.container.posts .timeline-container,
+#topic-footer-buttons .pinned-button .reason .text,
+#topic-footer-buttons .topic-notifications-button .reason .text,
+.more-topics__container .more-topics__list-title,
+.more-topics__container .more-topics__browse-more,
+.topic-timer-info .topic-timer-heading,
+.select-kit .select-kit-row {
+    font-family: var(--font-family-alt);
+    font-size: var(--font-down-1);
+    font-weight: bold;
+}
+
+#topic-footer-buttons .pinned-button .reason .text,
+#topic-footer-buttons .topic-notifications-button .reason .text,
+.more-topics__container .more-topics__browse-more,
+.container.posts .timeline-container {
+    color: var(--primary-medium);
+}
+
+.topic-list-bottom .footer-message * {
+    font-size: var(--font-down-1);
+    font-weight: bold;
+}
+
+/* Le frasi non vanno con tutte le iniziali maiuscole: solo i pulsanti */
+.btn [class*="__description"],
+.btn .desc,
+.select-kit:not(.category-drop, .tag-drop) .select-kit-header .name {
+    text-transform: none;
+}
+
+.btn [class*="__description"],
+.btn .desc {
+    font-weight: normal;
+}
+
+.empty-state .empty-state-title {
+    font-size: var(--font-down-1);
+}
+
+.empty-state .empty-state-body {
+    font-family: var(--font-family-alt);
+    font-size: var(--font-down-2);
+    font-weight: bold;
+}

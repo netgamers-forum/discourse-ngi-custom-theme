@@ -1,0 +1,10 @@
+/* Elementi nascosti */
+
+/* Hide email setting to prevent people with an obsession for getting spammed to completely obliterate our email provider credits, you fucking perverts */
+.control-group.pref-email-settings,
+.post-notice.new-user,
+.user-suspended .user-title,
+.topic-featured-link,
+span[title*="This user is a moderator"] {
+    display: none !important;
+}

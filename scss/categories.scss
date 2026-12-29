@@ -1,0 +1,216 @@
+@use "lib/viewport";
+
+/* Indice e categorie */
+
+/* Indice categorie */
+.category-list tbody tr {
+    background-color: var(--new-lightgrey);
+}
+
+.category-list.with-topics .category {
+    border-left: 3px solid var(--highlight);
+}
+
+/* Il bordo colorato resta dentro la tabella, in linea con il resto */
+.category-list {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.category-list > tbody > tr > td {
+    border-bottom: 1px solid var(--table-border-color);
+}
+
+.category-list th {
+    padding-block: var(--d-topic-list-header-data-padding-y);
+}
+
+/* La barra colorata conta nel margine: nomi e intestazione sulla stessa verticale */
+.category-list:not(.subcategories-with-subcategories) > tbody > tr > td.category {
+    padding-left: calc(var(--ngi-gutter) - 3px);
+}
+
+.category-list td.topics > div,
+.category-list td.topics .value {
+    font-size: var(--font-down-1);
+    line-height: var(--line-height-medium);
+}
+
+/* Sottocategorie: stesso passo a ogni livello */
+.category-list .subcategories {
+    gap: 5px var(--ngi-gutter);
+}
+
+.category-list .subcategories .badge-category__wrapper {
+    margin: 0;
+}
+
+.category-list .subcategories .subcategory {
+    gap: 0;
+}
+
+.category-list .subcategories .category__badges > * {
+    margin-left: 4px;
+}
+
+/* Più aria che nelle liste topic: ogni riga ha titolo, testo e sottocategorie */
+.category-list {
+    --d-topic-list-data-padding-y: 12px;
+}
+
+/* Nome, descrizione e sottocategorie in ordine di importanza */
+.category-list-item h3,
+.category-list tbody .category h3 {
+    font-size: var(--font-down-1);
+}
+
+.subcategory-list-item h3,
+.category-list tbody .category h4,
+.category-list.subcategories-with-subcategories tbody .category h3,
+.categories-list .category .category-description {
+    font-size: var(--font-down-1);
+}
+
+.category-list .category .badge-notification,
+.category-list .topics .badge-notification {
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+}
+
+.categories-list .category .category-description,
+.category-list .topics {
+    color: var(--primary);
+}
+
+.category-list .category-text-title {
+    text-decoration: underline;
+}
+
+.category-list .featured-topic {
+    margin-top: 3px;
+}
+
+.category-list .featured-topic .topic-post-badges .badge.unread-posts,
+.category-list .featured-topic .title {
+    font-size: var(--font-down-2);
+}
+
+.category-list.subcategories-with-subcategories :is(tbody, tr, td) {
+    border: none !important;
+}
+
+.category-list.subcategories-with-subcategories tbody tr {
+    background-color: var(--ngi-surface);
+}
+
+@include viewport.until(sm) {
+    .categories-list .category-list tbody .category {
+        width: auto;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+        border-left: 3px solid var(--highlight);
+        background-color: var(--new-lightgrey);
+    }
+
+    .category-list-item.category {
+        margin: 0 0 10px;
+        padding-top: 0;
+        border-block: 0;
+        background-color: var(--new-lightgrey);
+    }
+
+    /* Niente righe fra una sottocategoria e l'altra */
+    .category-list-item tr {
+        --content-border-color: transparent;
+        --table-border-color: transparent;
+    }
+
+    .category-list-item h3,
+    .subcategory-list-item h3 {
+        font-size: var(--font-down-1-rem);
+    }
+
+    .categories-list .category-list td {
+        color: var(--primary-medium);
+    }
+
+    .category-list-item.category {
+        padding-bottom: 0;
+    }
+
+    .category-list-item.category tr:first-of-type {
+        display: block;
+        padding-bottom: 0;
+    }
+
+    .category-list .category-name {
+        font-weight: bold;
+    }
+
+    .category-list-item .subcategories-list {
+        font-size: var(--font-down-2);
+    }
+
+    .category-list-item tr:first-of-type:not(:has(~ .subcategories-list, ~ .subcategory-list-item)) th {
+        padding-bottom: var(--ngi-gutter);
+    }
+
+    /* Stesso passo fra titolo, sottocategorie e forum figli */
+    .category-list-item .subcategories-list > td {
+        padding: var(--ngi-gutter);
+    }
+
+    .categories-list .category-list tbody .subcategory-list-item.category,
+    .categories-list .category-list tbody .subcategory-list-item.category:last-child {
+        margin: var(--ngi-gutter);
+    }
+
+    .categories-list .category-list tbody .subcategory-list-item.category + .subcategory-list-item.category {
+        margin-top: 0;
+    }
+
+    .categories-list .subcategory-list-item.category td:first-of-type {
+        padding-block: 5px;
+    }
+
+    .category-list-item .category-topics-count {
+        padding-block: var(--ngi-gutter);
+    }
+
+    .category-list-item > footer .category-stat {
+        margin-top: 0;
+    }
+
+    .category-list-item .subcategories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 10px;
+    }
+
+    .category-list-item .subcategories > * {
+        width: auto;
+        max-width: 100%;
+    }
+
+    /* Un nome lungo si accorcia, non allarga la scheda oltre lo schermo */
+    .category-list-item .topic-list {
+        table-layout: fixed;
+    }
+
+    .category-list-item .subcategory-list-item > td {
+        display: block;
+    }
+
+    .subcategory-list-item .subcategories {
+        padding-top: 5px;
+    }
+
+    .category-list.with-topics .category-list-item .category-description {
+        display: block;
+    }
+
+    tr.category-topic-link {
+        display: none;
+    }
+}

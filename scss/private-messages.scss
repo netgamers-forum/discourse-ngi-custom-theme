@@ -1,0 +1,91 @@
+@use "lib/viewport";
+
+/* Messaggi privati: stessa griglia dei topic. Discourse rientra ogni riquadro
+   di questa misura per farne delle nuvolette */
+
+.archetype-private_message {
+    --pm-padding: 0px;
+
+    .regular.contents,
+    .current-user-post .regular.contents {
+        background: inherit;
+        border: none;
+    }
+
+    .topic-post,
+    .topic-post:last-child,
+    .small-action {
+        margin-bottom: 0;
+    }
+
+    .topic-body .cooked {
+        margin-top: 0;
+        padding-right: var(--topic-body-width-padding);
+    }
+
+    .topic-body .post-menu-area {
+        margin-block: 0;
+    }
+
+    .topic-map {
+        row-gap: var(--ngi-gutter);
+        margin: var(--ngi-gutter) 0 0;
+        padding: var(--ngi-gutter);
+        border: 0;
+        background: var(--ngi-surface);
+    }
+
+    .topic-map .topic-map__contents,
+    .topic-map .topic-map__private-message-map {
+        padding: 0;
+    }
+
+    .topic-map__private-message-map {
+        font-size: var(--font-down-1);
+    }
+
+    /* Partecipanti e pulsante per aggiungerne: stessa altezza */
+    .participants :is(.user, .group),
+    .participants > .btn {
+        box-sizing: border-box;
+        height: 28px;
+    }
+
+    .participants > .btn {
+        min-width: 28px;
+    }
+
+    .topic-map :is(.participants, section) {
+        margin-bottom: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .moderator .regular.contents {
+        background: var(--danger-low);
+        border-color: transparent;
+    }
+
+    .moderator .post-menu-area {
+        padding-bottom: 0.5em;
+    }
+
+    #topic-footer-buttons {
+        margin-top: 0;
+        padding-left: 0;
+    }
+
+    @include viewport.until(sm) {
+        .regular.contents {
+            padding: var(--ngi-gutter) 0 0;
+        }
+
+        .topic-body .cooked {
+            padding-right: 0;
+        }
+
+        .topic-avatar {
+            margin-bottom: 0;
+        }
+    }
+}

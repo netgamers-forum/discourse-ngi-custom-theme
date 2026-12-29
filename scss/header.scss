@@ -1,0 +1,113 @@
+@use "lib/viewport";
+
+/* Header */
+.d-header {
+    /* Altezze e icone sono in em: restano legate alla misura della pagina */
+    font-size: 1rem;
+    background-color: color-mix(in srgb, var(--header_background) 85%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--ngi-line);
+}
+
+/* Anche le pagine d'errore, che non hanno il resto dell'interfaccia */
+.no-ember .d-header {
+    height: 3.25em;
+}
+
+.d-header #site-logo {
+    padding-block: 1em;
+}
+
+/* Titolo e categoria del topic, quando si scorre */
+.extra-info-wrapper .title-wrapper .header-title {
+    margin-bottom: 10px;
+}
+
+.d-header-icons {
+    align-items: center;
+    gap: 4px;
+}
+
+.header-sidebar-toggle button {
+    border: none;
+}
+
+.custom-header-links .headerLink a {
+    color: var(--highlight);
+    font-family: var(--font-family-alt);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+@include viewport.from(sm) {
+    .d-header .logo-small {
+        height: 3em !important;
+        padding-right: 2em;
+    }
+
+    #topic-title h1,
+    .extra-info-wrapper .header-title {
+        font-size: var(--font-up-1);
+    }
+
+    /* Tacca e barre di sistema: valgono 0 dove non ci sono */
+    .d-header > .wrap,
+    #main-outlet-wrapper {
+        padding-right: max(0.67em, env(safe-area-inset-right));
+        padding-left: max(0.67em, env(safe-area-inset-left));
+    }
+}
+
+@include viewport.until(sm) {
+    .d-header #site-logo {
+        height: 40px;
+    }
+
+    .d-header .header-buttons {
+        margin-top: 0;
+    }
+
+    /* Menu a sinistra, poi logo, poi il resto: le icone entrano nella stessa riga
+       del logo e si dispongono con "order", senza posizioni fisse */
+
+    .d-header .panel,
+    .d-header .d-header-icons {
+        display: contents;
+    }
+
+    .d-header .contents {
+        gap: 4px;
+    }
+
+    .d-header .home-logo-wrapper-outlet {
+        margin-right: auto;
+    }
+
+    .d-header-icons > li {
+        order: 10;
+    }
+
+    .d-header-icons > .hamburger-dropdown {
+        order: -1;
+    }
+
+    .custom-header-links .headerLink a {
+        font-size: var(--font-down-2);
+    }
+
+    .extra-info-wrapper .topic-link,
+    #topic-title h1 {
+        font-size: var(--font-0);
+    }
+}
+
+/* Un tag che non ci sta sparisce intero, invece di ridursi al quadratino */
+.extra-info .topic-header-extra .discourse-tags {
+    height: 1.2em;
+    white-space: normal;
+    overflow: hidden;
+}
+
+.extra-info .topic-header-extra .discourse-tag {
+    flex: 0 0 auto;
+}

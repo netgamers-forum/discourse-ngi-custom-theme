@@ -1,0 +1,241 @@
+@use "lib/viewport";
+
+/* Pulsanti, menu a tendina e schede */
+
+/* Mai pulsanti stondati, nemmeno dove Discourse ha raggi fissi */
+.btn,
+button,
+input:not([type="radio"]),
+textarea,
+.select-kit-header,
+.select-kit-body,
+.chat-message-reaction,
+.discourse-reactions-picker,
+.fk-d-menu__inner-content {
+    border-radius: 0 !important;
+}
+
+.select-kit .select-kit-header,
+.select-kit.combo-box .select-kit-header,
+.select-kit.combo-box.category-drop .category-drop-header,
+.select-kit.combo-box.tag-drop .tag-drop-header,
+nav.post-controls .actions button {
+    border: 1px solid var(--ngi-control-border);
+    transition: background-color 0.12s, border-color 0.12s;
+}
+
+.btn,
+.select-kit .select-kit-header,
+.select-kit .select-kit-header .selected-name,
+.nav-pills > li > a,
+.nav-pills > li button,
+.nav-stacked a,
+nav.post-controls .actions button,
+.badge-category__wrapper .badge-category {
+    color: var(--primary) !important;
+    font-weight: bold;
+}
+
+.select-kit.combo-box .select-kit-header {
+    background-color: var(--ngi-control);
+}
+
+/* Barra dei filtri: stesso bordo per tutti, anche col filtro attivo o aperto */
+.category-breadcrumb .select-kit.combo-box .select-kit-header,
+.category-breadcrumb .select-kit.combo-box.has-selection .select-kit-header,
+.category-breadcrumb .select-kit.combo-box.is-expanded .select-kit-header {
+    border-color: var(--ngi-control-border) !important;
+    box-shadow: none;
+    outline-offset: 0;
+}
+
+.category-breadcrumb .select-kit-header .d-icon {
+    color: var(--primary-medium);
+}
+
+.discourse-no-touch .select-kit.combo-box .select-kit-header:hover {
+    background-color: var(--highlight-high);
+    border-color: var(--highlight-high);
+}
+
+/* Una sola altezza per pulsanti, menu a tendina, schede e campi: 32px, 36 da
+   mobile. Restano fuori le icone senza sfondo, che stanno dentro al testo */
+
+.btn:is(.btn-default, .btn-primary, .btn-danger, .btn-icon-text):not(.btn-flat, .btn-transparent, .btn-link, .btn-small),
+.select-kit > .select-kit-header,
+.dropdown-menu__item > .btn,
+.username-preference__edit-username,
+.nav-pills > li > a,
+.nav-pills > li button,
+.nav-pills.action-list > li > a,
+nav.post-controls .actions button {
+    box-sizing: border-box;
+    min-height: var(--ngi-bar-height);
+}
+
+.btn:is(.btn-default, .btn-primary, .btn-danger).no-text {
+    min-width: var(--ngi-bar-height);
+}
+
+input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="url"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"]),
+select:is(select, .d-select, .form-kit__control-select),
+.form-kit__before-input,
+.form-kit__after-input,
+.filter-input-container,
+.search-input--header,
+.page-not-found-search :is(.search-input, .btn) {
+    box-sizing: border-box;
+    height: var(--ngi-bar-height);
+}
+
+.d-select {
+    border: var(--d-input-border);
+}
+
+/* Campi dentro un riquadro che fa già da bordo */
+.filter-input-container .filter-input,
+.search-input--header .search-term__input {
+    height: 100%;
+}
+
+.search-input--header {
+    padding-block: 0 !important;
+}
+
+.expanding-text-area > textarea {
+    display: block;
+    box-sizing: border-box;
+    min-height: var(--ngi-bar-height);
+}
+
+::placeholder {
+    color: var(--primary-medium);
+    opacity: 1;
+}
+
+/* Stessa riga di testo per pulsanti, menu e schede */
+.btn:not(.btn-flat),
+.select-kit .select-kit-header,
+.nav-pills > li > a,
+.nav-pills > li button,
+.list-controls .nav-pills .list-control-toggle-link-trigger {
+    line-height: normal;
+}
+
+/* Icona sulla riga del titolo, nelle voci con una descrizione sotto */
+.notifications-tracking-btn__icons {
+    height: calc(var(--font-down-1) * 1.4);
+    align-items: center;
+}
+
+/* Voci dei menu: con o senza bordo occupano lo stesso spazio */
+.dropdown-menu__item > .btn {
+    border: 1px solid transparent;
+}
+
+/* Campi a scelta multipla e tendine senza sfondo: come tutti gli altri */
+.select-kit.multi-select > .select-kit-header,
+.user-notifications-filter .select-kit-header,
+.pref-email .email-dropdown summary {
+    background: var(--ngi-control);
+}
+
+.user-notifications-filter .select-kit-header .d-icon,
+.period-chooser .period-chooser-header .d-icon {
+    font-size: 1em !important;
+}
+
+.pref-email .email-dropdown .select-kit-header-wrapper {
+    justify-content: center;
+}
+
+.pref-email .email-dropdown summary .d-icon {
+    color: var(--primary);
+}
+
+/* Categoria e tag scelti: stessa misura delle altre voci */
+.select-kit.combo-box:is(.category-drop, .tag-drop, .category-chooser) .select-kit-header :is(.badge-category__wrapper, .d-icon, .name) {
+    font-size: inherit;
+}
+
+/* Bolle con un numero: piccole e in grassetto ovunque */
+.badge-notification:is(.unread-posts, .unread-notifications, .unread-high-priority-notifications),
+.user-menu .badge-notification {
+    font-size: var(--ngi-text-badge) !important;
+    font-weight: bold !important;
+}
+
+.btn-flat {
+    line-height: var(--line-height-small);
+}
+
+.btn:focus-visible,
+.nav-pills a:focus-visible,
+.select-kit .select-kit-header:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* Menu a tendina */
+.select-kit .select-kit-row {
+    color: var(--primary);
+}
+
+.select-kit .select-kit-row.is-selected,
+.select-kit .select-kit-row.is-highlighted,
+.select-kit .select-kit-collection:hover .select-kit-row.is-highlighted:hover,
+.autocomplete ul li a.selected,
+.discourse-no-touch .autocomplete ul li a:hover,
+.popup-menu .btn:hover {
+    background: var(--danger);
+}
+
+.popup-menu .btn:focus {
+    background: var(--danger-hover);
+}
+
+/* Navigazione a schede */
+.nav-pills {
+    gap: 2px;
+}
+
+.nav-pills > li {
+    margin: 0;
+}
+
+.nav-pills > li > a,
+.nav-pills > li button {
+    border: 0;
+}
+
+.nav-pills > li a.active::after,
+.nav-pills > li button.active::after {
+    display: none;
+}
+
+.nav-stacked a.active {
+    background: var(--new-midgrey);
+}
+
+@include viewport.from(sm) {
+    .select-kit .select-kit-header:not(.btn) {
+        padding-left: 1em;
+    }
+}
+
+/* Pulsanti spenti: grigi, non un rosso slavato */
+.btn:is([disabled], .disabled):not(.is-loading) {
+    opacity: 1;
+    border-color: var(--ngi-control-border);
+    background-color: var(--new-midgrey);
+    color: var(--primary-low-mid) !important;
+}
+
+.btn:is([disabled], .disabled):not(.is-loading) .d-icon {
+    color: inherit;
+}
+
+::selection {
+    background-color: var(--highlight);
+    color: var(--primary);
+}
