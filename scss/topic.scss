@@ -129,7 +129,7 @@
 }
 
 .topic-body .names span {
-    font-size: var(--font-down-1);
+    font-size: var(--ngi-text-author);
 }
 
 .names .first a {
@@ -263,26 +263,37 @@ aside.onebox .source a {
     flex-grow: 1;
     max-width: none;
     margin-block: 0;
-    padding-block: 0.5em;
+    padding-block: 0;
     background: var(--ngi-surface);
 }
 
-.topic-map__contents .topic-map__stats .fk-d-menu__trigger {
+/* Numeri ed etichette su una riga sola */
+.topic-map .topic-map__contents .topic-map__stats {
+    align-items: center;
+    min-height: 28px;
+    gap: 0 var(--ngi-gutter);
+}
+
+.topic-map__contents .topic-map__stats :is(.fk-d-menu__trigger, .topic-map__stat) {
+    flex-direction: row;
+    gap: 0.35em;
     border-inline: 0;
     border-color: transparent;
 }
 
-.topic-map__stats .fk-d-menu__trigger span {
+.topic-map .topic-map__contents .topic-map__stats .fk-d-menu__trigger span,
+.topic-map .topic-map__contents .topic-map__stats .topic-map__stat span,
+.topic-map .estimated-read-time,
+.topic-map .estimated-read-time span:first-child {
+    font-size: var(--font-down-2);
     line-height: var(--line-height-small);
 }
 
 .topic-map .estimated-read-time {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.35em;
     color: var(--primary);
-    font-size: var(--font-down-1);
-}
-
-.topic-map .estimated-read-time span:first-child {
-    font-size: var(--font-down-3);
 }
 
 .timeline-container .topic-timeline .timeline-handle {
@@ -413,7 +424,7 @@ nav.post-controls .btn.show-replies {
         flex: 1 1 0;
         min-width: 0;
         padding-top: 0;
-        font-size: var(--font-0);
+        font-size: var(--ngi-text-post);
     }
 
     /* Nome e data in alto, testo in linea con l'avatar */

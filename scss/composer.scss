@@ -33,7 +33,7 @@
 @include viewport.from(sm) {
     .d-editor-input,
     .d-editor-preview {
-        font-size: var(--font-down-1);
+        font-size: var(--ngi-text-post);
     }
 
     .gif-modal .gif-content {

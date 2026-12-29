@@ -43,6 +43,7 @@
 
 .category-list .subcategories .badge-category__wrapper {
     margin: 0;
+    font-size: var(--font-down-2);
 }
 
 .category-list .subcategories .subcategory {
@@ -74,7 +75,7 @@
 .category-list .category .badge-notification,
 .category-list .topics .badge-notification {
     color: var(--primary-medium);
-    font-size: var(--font-down-1);
+    font-size: var(--font-down-2);
 }
 
 .categories-list .category .category-description,
